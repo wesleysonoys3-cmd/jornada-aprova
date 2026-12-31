@@ -30,7 +30,7 @@ button{width:100%;padding:14px;border:0;border-radius:14px;background:#fff;color
 button:active{transform:scale(.99)}button.sel{background:#ede9fe;color:#312e81;box-shadow:inset 0 0 0 3px #7c3aed}button.ok{background:#16a34a;color:#fff}button.err{background:#dc2626;color:#fff}button:disabled{opacity:1;cursor:default}
 button.cta{background:linear-gradient(90deg,#f59e0b,#f97316);color:#111;text-align:center;font-size:17px;width:auto;padding:14px 26px}
 button.cta.full{width:100%}button.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid var(--borda)}
-textarea,input[type=text]{width:100%;border-radius:14px;border:0;padding:13px;font-size:16px;font-family:inherit}textarea{min-height:150px}
+select{max-width:100%;overflow-wrap:anywhere}textarea,input[type=text]{width:100%;border-radius:14px;border:0;padding:13px;font-size:16px;font-family:inherit}textarea{min-height:150px}
 .bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}.bar i{display:block;height:12px;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .4s}
 small{opacity:.9}.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}
 section{display:none}section.on{display:block;animation:surge .35s ease}@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
@@ -144,7 +144,12 @@ img{max-width:100%;height:auto}
 <section id="s-questoes">
 <button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="card"><h2>🏟️ Treino — 5 questões</h2>
- <small>Questões <b>inéditas/autorais</b> no estilo das bancas — não são questões oficiais. Nunca repetem até acabar o banco. <b>Nenhuma alternativa vem marcada:</b> toque na sua resposta e só depois aparece se acertou ou errou.</small>
+ <small>Banco grande de questões <b>adaptadas/inéditas</b> sobre temas de <b>provas anteriores</b> (Cebraspe, Quadrix, FGV, Vunesp) — procedência mostrada em cada questão, nenhuma copiada de banco pago. No treino geral <b>não repete até acabar o banco</b>. <b>Nenhuma alternativa vem marcada:</b> toque e só depois aparece se acertou.</small>
+ <p><small id="bancoInfo"></small></p>
+ <label for="assuntoFiltro"><b>🎯 Estudar um assunto específico?</b></label>
+ <select id="assuntoFiltro" onchange="newTreino()" style="width:100%;max-width:100%;padding:13px;border-radius:14px;border:0;font-size:16px;margin:6px 0">
+ <option value="">Geral do concurso selecionado — sem repetir</option></select>
+ <small>Escolhendo um assunto, vêm só as questões salvas daquele assunto (aí pode rever as já vistas).</small>
  <div id="q"></div><button class="cta full" id="qbtn" onclick="checkQ()">Ver resultado</button>
  <p id="r"></p><button class="ghost" onclick="newTreino()">🔀 Novas 5 questões</button></div>
 </section>
@@ -175,7 +180,7 @@ img{max-width:100%;height:auto}
 <section id="s-simulado">
 <button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="card"><h2>⏱️ Simulado cronometrado</h2>
- <p><small>10 questões inéditas, 15 minutos, gabarito só no fim. <b>Não repete questão até acabar o banco inteiro</b> — cada simulado busca questões novas e embaralha as alternativas. Treino cronometrado no formato de marcar; o simulado completo no formato de cada banca (ANPD certo/errado) entra na próxima fase.</small></p>
+ <p><small>10 questões do banco grande (adaptadas/inéditas de temas de provas anteriores), 15 minutos, gabarito só no fim. <b>Não repete questão até acabar o banco inteiro</b> — cada simulado busca questões novas e embaralha as alternativas. Treino cronometrado no formato de marcar; o simulado completo no formato de cada banca (ANPD certo/errado) entra na próxima fase.</small></p>
  <p style="font-size:26px;font-weight:800" id="timer">15:00</p>
  <div id="sim"></div>
  <button class="cta full" id="simbtn" onclick="startSim()">Começar simulado</button>
@@ -206,7 +211,7 @@ img{max-width:100%;height:auto}
 <button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button><div class="card"><h2>⚙️ Configurações</h2>
 <p>Seu progresso fica salvo neste aparelho. Instale como aplicativo pelo menu do navegador (“Adicionar à tela inicial”).</p>
 <button class="ghost" onclick="if(confirm('Apagar progresso, XP e questões vistas?')){localStorage.removeItem('ja_state');location.reload()}">Apagar meu progresso</button>
-<p><small>Questões do banco são inéditas/autorais, no estilo das bancas — não são questões oficiais. Datas e salários: confira o edital oficial.</small></p>
+<p><small>Questões adaptadas/inéditas sobre temas recorrentes de provas anteriores oficiais públicas (Cebraspe, Quadrix, FGV, Vunesp, ENEM) — não são questões oficiais copiadas e nenhuma veio de banco pago. Cada questão mostra a procedência. Meta do banco: 4.000 questões sem repetir. Datas e salários: confira o edital oficial.</small></p>
 </div></section>
 </main>
 <nav class="movel">
@@ -217,6 +222,7 @@ img{max-width:100%;height:auto}
 <button data-s="redacao" onclick="go('redacao')">✍️<br>Redação</button>
 <button data-s="simulado" onclick="go('simulado')">⏱️<br>Simulado</button>
 </nav></div>
+<script src="questoes-extra.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('ja_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ja_'+k,JSON.stringify(v))}catch(e){}}};
@@ -226,12 +232,12 @@ if(!S||typeof S!=='object'||Array.isArray(S))S={xp:0,seen:[],erros:[],acertos:0,
 const save=()=>store.set('state',S);
 
 const CONCURSOS=[
-{nome:'ANPD TI',info:'Especialista em Regulação — Cargo 4 TI • R$ 17.726,42 • Inscrição até 25/01/2027 • Prova 18/04/2027 • Lotação Brasília • Banca Cebraspe (certo/errado + discursiva)',mat:['LGPD','TI','Português','Direito','Lógica','Redação'],tema:'Proteção de dados pessoais na era digital'},
-{nome:'SEEDF',info:'Apoio Administrativo + Monitor • 550 vagas imediatas • Isenção 07–08/01/2027 • Inscrição 26/01–08/03/2027 • Prova 06/06/2027 • Banca Quadrix',mat:['Português','Educação','Informática','Direito','Lógica','Redação'],tema:'O papel da escola pública na formação do cidadão'},
-{nome:'DPDF Informática',info:'Analista — Desenvolvimento de Sistemas • R$ 11.514,95 • Inscrição até 07/01/2027 • Prova 21/02/2027 • Banca Instituto Access',mat:['TI','Banco de Dados','Segurança','Português','Direito','Redação'],tema:'Tecnologia a serviço do acesso à Justiça'},
-{nome:'CONFEF Sistemas',info:'Analista de Sistemas • R$ 9.350 + benefícios • Inscrição até 11/01/2027 • Prova 07/03/2027 • Brasília • Banca Quadrix',mat:['TI','Banco de Dados','Segurança','Português','Redação'],tema:'Sistemas de informação e qualidade do serviço público'},
-{nome:'Cofen TIC',info:'Analista de TIC • R$ 18.950,52 • 1 vaga + cadastro reserva • Inscrição até 11/01/2027 • Prova 28/02/2027 • Brasília • Banca Quadrix',mat:['TI','Banco de Dados','Segurança','Português','Redação'],tema:'Tecnologia e segurança no atendimento em saúde'},
-{nome:'Policial DF (previsto)',info:'⚠️ PREVISTO, sem edital aberto: PMDF Soldado e PCDF aguardados. Estude a base comum.',mat:['Português','Direito','Lógica','Informática','Redação'],tema:'Segurança pública e direitos do cidadão'}];
+{nome:'ANPD TI',info:'Especialista em Regulação — Cargo 4 TI • R$ 17.726,42 • Inscrição até 25/01/2027 • Prova 18/04/2027 • Lotação Brasília • Banca Cebraspe (certo/errado + discursiva)',chave:'ANPD',mat:['LGPD','TI','Português','Direito','Matemática','Raciocínio Lógico','Conhecimentos Gerais','Redação'],tema:'Proteção de dados pessoais na era digital'},
+{nome:'SEEDF',info:'Apoio Administrativo + Monitor • 550 vagas imediatas • Isenção 07–08/01/2027 • Inscrição 26/01–08/03/2027 • Prova 06/06/2027 • Banca Quadrix',chave:'SEEDF',mat:['Português','Educação','Informática','Direito','Matemática','Raciocínio Lógico','Conhecimentos Gerais','Redação'],tema:'O papel da escola pública na formação do cidadão'},
+{nome:'DPDF Informática',info:'Analista — Desenvolvimento de Sistemas • R$ 11.514,95 • Inscrição até 07/01/2027 • Prova 21/02/2027 • Banca Instituto Access',chave:'DPDF',mat:['TI','Banco de Dados','Segurança','Português','Direito','Matemática','Raciocínio Lógico','Conhecimentos Gerais','Redação'],tema:'Tecnologia a serviço do acesso à Justiça'},
+{nome:'CONFEF Sistemas',info:'Analista de Sistemas • R$ 9.350 + benefícios • Inscrição até 11/01/2027 • Prova 07/03/2027 • Brasília • Banca Quadrix',chave:'CONFEF',mat:['TI','Banco de Dados','Segurança','Português','Matemática','Raciocínio Lógico','Conhecimentos Gerais','Redação'],tema:'Sistemas de informação e qualidade do serviço público'},
+{nome:'Cofen TIC',info:'Analista de TIC • R$ 18.950,52 • 1 vaga + cadastro reserva • Inscrição até 11/01/2027 • Prova 28/02/2027 • Brasília • Banca Quadrix',chave:'Cofen',mat:['TI','Banco de Dados','Segurança','Português','Matemática','Raciocínio Lógico','Conhecimentos Gerais','Redação'],tema:'Tecnologia e segurança no atendimento em saúde'},
+{nome:'Policial DF (previsto)',info:'⚠️ PREVISTO, sem edital aberto: PMDF Soldado e PCDF aguardados. Estude a base comum.',chave:'Geral',mat:['Português','Direito','Matemática','Raciocínio Lógico','Conhecimentos Gerais','Informática','Redação'],tema:'Segurança pública e direitos do cidadão'}];
 
 const AULAS={
 'LGPD':{resumo:'Controlador <b>decide</b> por que e como tratar dados. Operador <b>executa</b> em nome do controlador. Titular é a <b>pessoa</b> dona dos dados. Encarregado (DPO) é a ponte com a ANPD e com o titular.',ex:'Exemplo: a loja que decide guardar seu CPF é controladora; a empresa de nuvem que só armazena é operadora.',peg:'Pegadinha: dado sensível = origem racial, religião, saúde, biometria. Nome e e-mail são dados pessoais comuns.'},
@@ -243,12 +249,16 @@ const AULAS={
 'Lógica':{resumo:'<b>Porcentagem:</b> 10% de 200 = 20. <b>Regra de três:</b> monte a proporção e cruze. <b>Proposição:</b> frase que é verdadeira ou falsa. Negação de "todos" é "algum não".',ex:'Exemplo: se 5 questões valem 10 pontos, 8 questões valem 16.',peg:'Pegadinha: "nenhum" negado vira "algum".'},
 'Informática':{resumo:'Sistema operacional gerencia o aparelho (Windows, Linux, Android). Navegador acessa sites; correio eletrônico envia e-mail. Arquivo tem nome e extensão (.pdf, .docx). Senha forte + autenticação em dois fatores protege a conta.',ex:'Exemplo: .xlsx é planilha; .pptx é apresentação.',peg:'Pegadinha: copiar (Ctrl+C) mantém o original; recortar (Ctrl+X) move.'},
 'Educação':{resumo:'Monitor acompanha o aluno na rotina escolar; Apoio Administrativo organiza secretaria e documentos. Escola pública deve garantir acesso, permanência e aprendizagem — inclusão é direito, não favor.',ex:'Exemplo: aluno com deficiência tem direito a apoio para participar das atividades.',peg:'Pegadinha: monitor não substitui o professor em sala.'},
-'Redação':{resumo:'<b>Fórmula:</b> Introdução (tema + posição) → Argumento 1 + exemplo → Argumento 2 + exemplo → Conclusão com proposta (quem faz, o quê, como). Use conectivos: além disso, portanto, por outro lado.',ex:'Exemplo de abertura: "A proteção de dados pessoais tornou-se essencial porque..."',peg:'Pegadinha: fugir do tema zera a redação. Responda exatamente o que o comando pede.'}};
+'Redação':{resumo:'<b>Fórmula:</b> Introdução (tema + posição) → Argumento 1 + exemplo → Argumento 2 + exemplo → Conclusão com proposta (quem faz, o quê, como). Use conectivos: além disso, portanto, por outro lado.',ex:'Exemplo de abertura: "A proteção de dados pessoais tornou-se essencial porque..."',peg:'Pegadinha: fugir do tema zera a redação. Responda exatamente o que o comando pede.'},
+'Matemática':{resumo:'<b>Do zero, sem pular etapa.</b><br>➕ <b>Somar</b> é juntar: 7+5 — junte 7 com 5 e conte: 12. Somar é contar pra frente.<br>➖ <b>Subtrair</b> é tirar a diferença: 12−5=7, porque 7+5=12. Subtrair desfaz a soma.<br>✖️ <b>Multiplicar</b> é somar o mesmo número várias vezes: 4×3 = 3+3+3+3 = 12. Por isso 4×3 = 3×4: é o mesmo retângulo de pontinhos virado de lado.<br>➗ <b>Dividir</b> é repartir em partes iguais: 12÷3=4, porque 3 partes de 4 formam 12. Dividir desfaz a multiplicação.<br><b>De onde saiu:</b> multiplicação nasceu pra não somar um por um; divisão nasceu pra repartir sem brigar. Depois vêm fração (pedaço do inteiro), porcentagem (pedaço de 100) e regra de três (proporção).',ex:'Exemplo: 6 pacotes com 4 balas = 6×4=24 balas. Repartir 24 balas entre 6 crianças = 24÷6=4 pra cada uma.',peg:'Pegadinha: dividir por zero não existe — não dá pra repartir em zero partes. E 10% de um valor é só dividir por 10.'},
+'Raciocínio Lógico':{resumo:'<b>Proposição</b> é frase que é verdadeira ou falsa: “Brasília é a capital” é proposição; “que horas são?” não é.<br><b>Negação:</b> negar “todos passaram” é “algum não passou” — basta um pra derrubar o “todos”. Negar “nenhum” é “algum”.<br><b>Sequência:</b> ache o padrão (somou quanto? dobrou? alternou?) antes de chutar o próximo.<br><b>Conjunto:</b> grupo de elementos; interseção é o que está nos dois ao mesmo tempo.<br><b>Probabilidade simples:</b> casos que você quer ÷ casos possíveis. Moeda: 1 cara em 2 lados = 1/2.',ex:'Exemplo: 2, 4, 8, 16... cada um dobra o anterior, então o próximo é 32.',peg:'Pegadinha: “se chover, levo guarda-chuva” só é falsa se chover e você NÃO levar.'},
+'Conhecimentos Gerais':{resumo:'Brasil: 26 estados + Distrito Federal, 5 regiões (Norte, Nordeste, Centro-Oeste, Sudeste, Sul). Brasília, no DF, é a capital desde 1960.<br><b>Três Poderes:</b> Legislativo faz leis, Executivo governa, Judiciário julga.<br><b>Biomas:</b> Amazônia, Cerrado (o do DF), Caatinga, Mata Atlântica, Pampa e Pantanal.<br>Questão de conhecimentos gerais cobra o que não muda rápido: capitais, regiões, instituições e ciências básicas.',ex:'Exemplo: o Cerrado é o bioma de Brasília — árvores tortas e estação seca longa.',peg:'Pegadinha: DF não é estado e Brasília não fica em Goiás — fica no Distrito Federal.'}};
 
-const ILHAS=[['Ilha das Palavras','Português','assets/ilha-portugues.jpg','S, C, gramática e interpretação'],['Cidade da Tecnologia','TI','assets/ilha-tecnologia.jpg','API, sistemas e nomenclaturas'],['Floresta da Lógica','Lógica','assets/ilha-logica.jpg','Matemática e raciocínio'],['Castelo da Redação','Redação','assets/ilha-redacao.jpg','Escrever, corrigir e pontuar'],['Mundo das Leis','Direito','assets/ilha-leis.jpg','Constituição e Administração'],['Fortaleza dos Dados','LGPD','assets/ilha-dados.jpg','LGPD e proteção de dados']];
+const ILHAS=[['Ilha das Palavras','Português','assets/ilha-portugues.jpg','S, C, gramática e interpretação'],['Cidade da Tecnologia','TI','assets/ilha-tecnologia.jpg','API, sistemas e nomenclaturas'],['Castelo da Redação','Redação','assets/ilha-redacao.jpg','Escrever, corrigir e pontuar'],['Mundo das Leis','Direito','assets/ilha-leis.jpg','Constituição e Administração'],['Fortaleza dos Dados','LGPD','assets/ilha-dados.jpg','LGPD e proteção de dados'],['Montanha dos Números','Matemática','assets/ilha-logica.jpg','Somar, multiplicar, dividir — do zero, com o porquê'],['Labirinto da Lógica','Raciocínio Lógico','assets/ilha-tecnologia.jpg','Proposições, sequências e conjuntos'],['Mapa do Brasil','Conhecimentos Gerais','assets/ilha-dados.jpg','Brasil, DF, biomas e instituições']];
 
-// Banco de questões INÉDITAS/autorais (não oficiais): [matéria, enunciado, opções, correta, explicação]
-const Q=[
+// Banco base INÉDITO/autoral + banco grande adaptado de temas de provas anteriores (questoes-extra.js)
+// [matéria, enunciado, opções, correta, explicação, procedência?, metadados?]
+const Q_BASE=[
 ['LGPD','Quem decide por que e como tratar dados pessoais é o:',['Operador','Controlador','Titular','Encarregado'],1,'Controlador decide; operador só executa.'],
 ['LGPD','É dado pessoal sensível:',['Nome','E-mail','Origem racial','Endereço'],2,'Sensível: raça, religião, saúde, biometria.'],
 ['LGPD','O titular dos dados é:',['A empresa','A ANPD','A pessoa a quem os dados se referem','O servidor'],2,'Titular é a pessoa dona dos dados.'],
@@ -261,20 +271,20 @@ const Q=[
 ['Segurança','Injeção de SQL é evitada principalmente com:',['Senha forte','Consultas parametrizadas','Antivírus','Backup'],1,'Parâmetro separa dado de comando.'],
 ['Segurança','Phishing é:',['Um vírus de pen drive','Golpe para roubar dados/senha','Um tipo de backup','Falha de rede'],1,'Mensagem falsa imitando empresa confiável.'],
 ['Português','Assinale a grafia correta:',['Insersão','Excessão','Inscrição','Decizão'],2,'Inscrição com Ç; decisão com S.'],
-['Português','"Decisão" escreve-se com S porque:',['Vem de decidir (-dir → -são)','É exceção','Vem do inglês','Tem ditongo'],0,'Verbos em -dir geram substantivo em -são.'],
+['Português','Verbos terminados em -dir, como decidir, formam o substantivo com:',['-são','-ção','-ssão','-zão'],0,'Decidir → decisão, com S.'],
 ['Português','Assinale a palavra com Ç:',['Praça','Prassa','Asúcar','Excessão'],0,'Ç antes de A: praça. Açúcar também com Ç.'],
 ['Direito','Não é princípio da Administração (LIMPE):',['Legalidade','Moralidade','Lucro','Eficiência'],2,'LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.'],
 ['Direito','O servidor público só pode fazer:',['O que quiser','O que a lei permite','O que o chefe mandar, mesmo ilegal','O que não for proibido'],1,'Legalidade estrita para a Administração.'],
-['Lógica','10% de 350 é:',['3,5','35','350','0,35'],1,'10% = dividir por 10.'],
-['Lógica','A negação de "todos passaram" é:',['Ninguém passou','Algum não passou','Todos reprovaram','Alguém passou'],1,'Negar "todos" = pelo menos um não.'],
+['Raciocínio Lógico','10% de 350 é:',['3,5','35','350','0,35'],1,'10% = dividir por 10.'],
+['Raciocínio Lógico','A negação de "todos passaram" é:',['Ninguém passou','Algum não passou','Todos reprovaram','Alguém passou'],1,'Negar "todos" = pelo menos um não.'],
 ['Informática','Ctrl+X serve para:',['Copiar','Colar','Recortar','Salvar'],2,'X lembra tesoura: recorta e move.'],
 ['Informática','Extensão de planilha do Excel:',['.docx','.xlsx','.pptx','.pdf'],1,'XLSX = planilha.'],
 ['TI','No Spring Boot, controlador REST é marcado com:',['@Entity','@RestController','@Repository','@Table'],1,'@RestController recebe as requisições HTTP.'],
 ['Banco de Dados','Ligar uma tabela a outra é função da:',['Chave primária','Chave estrangeira','View','Trigger'],1,'Estrangeira referencia a primária de outra tabela.'],
 ['LGPD','O encarregado (DPO) é:',['Quem vende dados','A ponte entre controlador, titular e ANPD','O dono da empresa','Um fiscal da ANPD'],1,'Ele recebe reclamações e orienta.'],
 ['Segurança','Autenticação é:',['Dizer o que pode acessar','Provar quem você é','Fazer backup','Criptografar disco'],1,'Autenticação = identidade; autorização = permissão.'],
-['Português','Assinale a palavra com SS:',['Admissão','Admição','Permição','Divizão'],0,'Admitir → admissão, com SS.'],
-['Lógica','Se 5 questões valem 10 pontos, 8 valem:',['13','16','18','15'],1,'Regra de três: 8×10÷5=16.'],
+['Português','A palavra derivada de “admitir”, com SS, é:',['Admissão','Admição','Permição','Divizão'],0,'Admitir → admissão, com SS.'],
+['Raciocínio Lógico','Se 5 questões valem 10 pontos, 8 valem:',['13','16','18','15'],1,'Regra de três: 8×10÷5=16.'],
 ['TI','Teste unitário testa:',['O sistema inteiro','Uma parte pequena do código','A rede','O usuário'],1,'Unidade = menor pedaço testável.'],
 ['TI','git push serve para:',['Baixar alterações','Enviar alterações ao repositório remoto','Apagar branch','Ver histórico'],1,'Push empurra; pull puxa.'],
 ['Direito','Publicidade na Administração significa:',['Propaganda do governo','Transparência dos atos, salvo sigilo legal','Publicar em jornal','Redes sociais'],1,'Regra é transparência.'],
@@ -298,26 +308,26 @@ const Q=[
 ['TI','git pull serve para:',['Enviar alterações','Baixar alterações do repositório remoto','Apagar arquivos','Criar usuário'],1,'Pull puxa; push empurra.'],
 ['TI','Um bug é:',['Um recurso novo','Um defeito no programa','Um tipo de teste','Uma reunião'],1,'Bug = comportamento errado do sistema.'],
 ['TI','Frontend é:',['A parte que o usuário vê e toca','O banco de dados','O servidor escondido','A rede'],0,'Frontend = tela; backend = bastidores.'],
-['Português','Qual é a grafia correta de exceção?',['Excessão','Exceção','Eceção','Exessão'],1,'Exceção com Ç.'],
-['Português','Qual é a grafia correta de inserção?',['Insersão','Inserção','Incerção','Insercão'],1,'Inserção com Ç.'],
-['Português','"Proteção" escreve-se com:',['S','SS','Ç','C sem cedilha'],2,'Proteção com Ç antes do ão.'],
-['Português','Assinale a palavra com SS (permissão):',['Permissão','Permição','Permicão','Permisão'],0,'Permitir → permissão, com SS.'],
-['Português','Qual é a grafia correta de divisão?',['Divizão','Divisão','Divicão','Divissâo'],1,'Dividir → divisão, com S.'],
-['Português','"Atenção" escreve-se com:',['SS','Ç','S','Z'],1,'Atenção com Ç.'],
+['Português','Entre as opções, a grafia correta da palavra que indica algo fora da regra é:',['Excessão','Exceção','Eceção','Exessão'],1,'Exceção com Ç.'],
+['Português','Entre as opções, a grafia correta da palavra que indica o ato de inserir é:',['Insersão','Inserção','Incerção','Insercão'],1,'Inserção com Ç.'],
+['Português','Prote__ão escreve-se com:',['S','SS','Ç','C sem cedilha'],2,'Proteção com Ç antes do ão.'],
+['Português','A palavra derivada de “permitir”, com SS, é:',['Permissão','Permição','Permicão','Permisão'],0,'Permitir → permissão, com SS.'],
+['Português','Entre as opções, a grafia correta da palavra derivada de “dividir” é:',['Divizão','Divisão','Divicão','Divissâo'],1,'Dividir → divisão, com S.'],
+['Português','Aten__ão escreve-se com:',['SS','Ç','S','Z'],1,'Atenção com Ç.'],
 ['Português','Assinale a palavra escrita corretamente:',['Asúcar','Açúcar','Assúcar','Acúcar'],1,'Açúcar com Ç.'],
-['Português','"Conclusão" escreve-se com:',['Ç','SS','S','Z'],2,'Concluir → conclusão, com S.'],
+['Português','Conclu__ão escreve-se com:',['Ç','SS','S','Z'],2,'Concluir → conclusão, com S.'],
 ['Direito','A lei maior do Brasil é:',['O Código Civil','A Constituição Federal','Um decreto','Uma portaria'],1,'Constituição está no topo.'],
 ['Direito','Impessoalidade significa:',['Tratar todos sem favoritismo','Esconder o nome do servidor','Não atender o público','Trabalhar sozinho'],0,'Sem privilégio para conhecidos.'],
 ['Direito','Moralidade na Administração exige:',['Lucro máximo','Conduta ética e honesta','Sigilo total','Rapidez a qualquer custo'],1,'Agir certo, não só dentro da lei.'],
 ['Direito','Eficiência é:',['Fazer com qualidade gastando bem os recursos','Fazer rápido e mal','Gastar tudo','Não fazer nada'],0,'Bom resultado sem desperdício.'],
 ['Direito','O cidadão pode fazer:',['Só o que a lei manda','Tudo que a lei não proíbe','Nada sem autorização','Só o que o servidor deixar'],1,'Para o cidadão, vale a liberdade; para o servidor, a lei.'],
 ['Direito','Sigilo na Administração é:',['A regra','Exceção prevista em lei','Sempre proibido','Decisão do chefe'],1,'Publicidade é regra; sigilo, exceção legal.'],
-['Lógica','20% de 150 é:',['20','30','15','45'],1,'20% = um quinto: 150÷5=30.'],
-['Lógica','A negação de "nenhum passou" é:',['Todos passaram','Algum passou','Ninguém passou','Todos reprovaram'],1,'Negar “nenhum” = pelo menos um.'],
-['Lógica','Se um carro anda 60 km em 1 hora, em 3 horas anda:',['120 km','180 km','90 km','240 km'],1,'60×3=180.'],
-['Lógica','O próximo número: 2, 4, 8, 16, ...',['18','24','32','20'],2,'Dobra a cada passo: 32.'],
-['Lógica','Metade de 3/4 é:',['3/8','1/2','3/2','1/4'],0,'3/4 ÷ 2 = 3/8.'],
-['Lógica','Se hoje é quarta, daqui a 10 dias será:',['Sexta','Sábado','Domingo','Segunda'],1,'10 dias = 1 semana + 3: quarta+3=sábado.'],
+['Raciocínio Lógico','20% de 150 é:',['20','30','15','45'],1,'20% = um quinto: 150÷5=30.'],
+['Raciocínio Lógico','A negação de "nenhum passou" é:',['Todos passaram','Algum passou','Ninguém passou','Todos reprovaram'],1,'Negar “nenhum” = pelo menos um.'],
+['Raciocínio Lógico','Se um carro anda 60 km em 1 hora, em 3 horas anda:',['120 km','180 km','90 km','240 km'],1,'60×3=180.'],
+['Raciocínio Lógico','O próximo número: 2, 4, 8, 16, ...',['18','24','32','20'],2,'Dobra a cada passo: 32.'],
+['Raciocínio Lógico','Metade de 3/4 é:',['3/8','1/2','3/2','1/4'],0,'3/4 ÷ 2 = 3/8.'],
+['Raciocínio Lógico','Se hoje é quarta, daqui a 10 dias será:',['Sexta','Sábado','Domingo','Segunda'],1,'10 dias = 1 semana + 3: quarta+3=sábado.'],
 ['Banco de Dados','SELECT serve para:',['Apagar tabela','Buscar dados','Criar usuário','Alterar senha'],1,'SELECT consulta.'],
 ['Banco de Dados','INSERT serve para:',['Buscar','Inserir novo registro','Apagar linhas','Ordenar'],1,'INSERT cria linha nova.'],
 ['Banco de Dados','UPDATE serve para:',['Alterar dados existentes','Criar tabela','Buscar','Apagar estrutura'],0,'UPDATE modifica linhas.'],
@@ -341,7 +351,11 @@ const Q=[
 ['Educação','Escola pública deve garantir:',['Acesso, permanência e aprendizagem','Só vaga para alguns','Apenas merenda','Só esporte'],0,'Entrar, ficar e aprender.'],
 ['Educação','Aluno com deficiência tem direito a:',['Ficar em casa','Apoio para participar das atividades','Prova mais fácil sempre','Não ir à escola'],1,'Apoio para participar de verdade.']];
 
-const FLASH=[['Quem decide o tratamento de dados na LGPD?','O controlador.'],['POST serve para quê?','Criar recurso novo.'],['Inscrição: com S ou Ç?','Com Ç: inscrição.'],['Decisão: com S ou Ç?','Com S: decisão.'],['Quem prioriza no Scrum?','Product Owner.'],['Chave primária pode repetir?','Não, é única.'],['Como evitar injeção SQL?','Consultas parametrizadas.'],['LIMPE significa?','Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.']];
+const Q=Q_BASE.concat((window.Q_EXTRA||[]).filter(q=>Array.isArray(q)&&q.length>=5&&Array.isArray(q[2])&&q[2].length===4));
+const META=Q.map(q=>q[6]||{concursos:[],bancas:[],cargos:[],assunto:q[0],nivel:'base'});
+const PROC=q=>q[5]||'Inédita/autoral • estilo das bancas';
+const META_BANCO=4000;
+const FLASH=[['Quem decide o tratamento de dados na LGPD?','O controlador.'],['POST serve para quê?','Criar recurso novo.'],['In__rição: S ou Ç?','Com Ç: inscrição.'],['Deci__ão: S ou Ç?','Com S: decisão.'],['Quem prioriza no Scrum?','Product Owner.'],['Chave primária pode repetir?','Não, é única.'],['Como evitar injeção SQL?','Consultas parametrizadas.'],['LIMPE significa?','Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.']];
 
 let concurso=S.concurso||0, materia=null, treino=[], respostas=[], treinoDone=false, treinoLock=[];
 let treinoOrdem=[],simOrdem=[],sim=[],simResp=[],simTimer=null,simLeft=900,simOn=false,flashI=0,flashFlip=false;
@@ -351,6 +365,7 @@ document.querySelectorAll('aside button,nav.movel button').forEach(b=>b.classLis
 function addXP(n){S.xp+=n;const hoje=new Date().toLocaleDateString('en-CA');if(!S.dias.includes(hoje))S.dias.push(hoje);save();hud()}
 function hud(){$('xp').textContent='⭐ '+S.xp+' XP';const nv=$('nivel');if(nv)nv.textContent='🏅 Nível '+(1+Math.floor(S.xp/100));let seq=0;{const set=new Set(S.dias);let d=new Date();if(!set.has(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);while(set.has(d.toLocaleDateString('en-CA'))){seq++;d.setDate(d.getDate()-1)}}$('streak').textContent='🔥 '+seq+(seq===1?' dia':' dias');
 $('acc').textContent='🎯 '+(S.total?Math.round(100*S.acertos/S.total)+'% acertos':'—');
+const bi=$('bancoInfo');if(bi)bi.innerHTML='📚 Banco salvo no site: <b>'+Q.length+' questões</b> sem repetir • meta <b>'+META_BANCO+'</b> (faltam '+Math.max(0,META_BANCO-Q.length)+') • concurso selecionado: <b>'+CONCURSOS[concurso].nome+'</b>';
 const pct=Math.min(100,Math.round(S.xp/5));$('prog').style.width=pct+'%';$('progtxt').textContent=pct+'% da jornada • '+new Set(S.seen).size+' de '+Q.length+' questões já vistas (sem repetir até acabar o banco)'}
 
 
@@ -367,7 +382,7 @@ $('tags').innerHTML=c.mat.map(m=>'<span class="tag">'+m+'</span>').join('');
 $('tema').textContent=c.tema;
 $('mapa').innerHTML=ILHAS.map(([n,m,img,d])=>'<button class="ilha" onclick="abrirMateria(\''+m+'\')"><img src="'+img+'" alt="'+n+'"><span class="veu"></span><span class="rot"><b>'+n+'</b><small>'+d+'</small></span></button>').join('');
 renderMaterias();renderRevisao();hud()}
-function pickC(i){concurso=i;S.concurso=i;save();renderConcursos()}
+function pickC(i){concurso=i;S.concurso=i;save();renderConcursos();renderAssuntos();treino=[];hud()}
 function renderMaterias(){const c=CONCURSOS[concurso];
 $('materias').innerHTML=c.mat.map(m=>'<button class="'+(m===materia?'sel':'ghost')+'" onclick="abrirMateria(\''+m+'\')">'+m+'</button>').join('')}
 function abrirMateria(m){materia=m;const a=AULAS[m]||AULAS['TI'];
@@ -377,28 +392,43 @@ function renderRevisao(){const e=S.erros.slice(-5);
 $('revisao').innerHTML=e.length?e.map(i=>'<p>📌 '+Q[i][1]+'<br><small>Resposta: '+Q[i][2][Q[i][3]]+' — '+Q[i][4]+'</small></p>').join(''):'<p>Nenhum erro guardado ainda. Faça um treino e seus erros viram revisão aqui (1, 3 e 7 dias).</p>'}
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function pickQuestions(n){const mats=CONCURSOS[concurso].mat;const vistas=new Set(S.seen);
-let livres=shuffle(Q.map((q,i)=>i).filter(i=>!vistas.has(i)&&mats.includes(Q[i][0])));
-if(livres.length<n){const resto=shuffle(Q.map((q,i)=>i).filter(i=>!vistas.has(i)&&!livres.includes(i)));livres=livres.concat(resto)}
-let sel=livres.slice(0,n);
-if(sel.length<n){/* banco esgotado: só agora repete, começando novo ciclo sem duplicar dentro desta rodada */
+function poolConcurso(){const c=CONCURSOS[concurso];return Q.map((q,i)=>i).filter(i=>{const m=META[i];
+return (m.concursos&&m.concursos.includes(c.chave))||c.mat.includes(Q[i][0])})}
+function pickQuestions(n,assunto){const vistas=new Set(S.seen);
+if(assunto){/* assunto específico: só daquele assunto, pode rever já vistas */
+const doAssunto=shuffle(Q.map((q,i)=>i).filter(i=>META[i].assunto===assunto));
+const sel=doAssunto.slice(0,Math.min(n,doAssunto.length));
+S.seen=[...new Set([...S.seen,...sel])];save();return sel}
+let pool=poolConcurso().filter(i=>!vistas.has(i));
+if(pool.length<n)pool=pool.concat(shuffle(Q.map((q,i)=>i).filter(i=>!vistas.has(i)&&!pool.includes(i))));
+/* equilíbrio por matéria: gira pelas matérias pra matemática não engolir o treino */
+const porMat={};shuffle(pool).forEach(i=>{(porMat[Q[i][0]]=porMat[Q[i][0]]||[]).push(i)});
+const mats=shuffle(Object.keys(porMat));let sel=[];
+while(sel.length<n&&mats.some(m=>porMat[m].length)){for(const m of mats){if(sel.length>=n)break;if(porMat[m].length)sel.push(porMat[m].pop())}}
+if(sel.length<n){/* banco esgotado: só agora repete, novo ciclo sem duplicar na rodada */
 const faltam=shuffle(Q.map((q,i)=>i).filter(i=>!sel.includes(i))).slice(0,n-sel.length);
 sel=sel.concat(faltam);S.seen=[...sel]}
 else S.seen.push(...sel);
 S.seen=[...new Set(S.seen)];save();return shuffle(sel)}
+function renderAssuntos(){const sel=$('assuntoFiltro');if(!sel)return;const atual=sel.value;
+const cont={};poolConcurso().forEach(i=>{const a=META[i].assunto;if(a)cont[a]=(cont[a]||0)+1});
+const assuntos=Object.keys(cont).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+sel.innerHTML='<option value="">Geral do concurso selecionado — sem repetir</option>'+
+assuntos.map(a=>'<option value="'+a.replace(/"/g,'&quot;')+'">'+a+' ('+cont[a]+' questões)</option>').join('');
+sel.value=assuntos.includes(atual)?atual:''}
 function restantes(){return Q.length-new Set(S.seen).size}
-function newTreino(){treino=pickQuestions(5);treinoOrdem=treino.map(()=>shuffle([0,1,2,3]));respostas=treino.map(()=>null);treinoLock=treino.map(()=>false);treinoDone=false;$('r').textContent='';renderQ();hud()}
+function newTreino(){const af=$('assuntoFiltro');treino=pickQuestions(5,af?af.value:'');treinoOrdem=treino.map(()=>shuffle([0,1,2,3]));respostas=treino.map(()=>null);treinoLock=treino.map(()=>false);treinoDone=false;$('r').textContent='';renderQ();hud()}
 function renderQ(){$('q').innerHTML=treino.map((qi,i)=>{const q=Q[qi];const travada=treinoLock[i];
-return '<p><b>'+(i+1)+'. ['+q[0]+']</b> '+q[1]+'</p>'+treinoOrdem[i].map((oj,j)=>{
+return '<p><b>'+(i+1)+'. ['+q[0]+' • '+META[qi].assunto+']</b> '+q[1]+'</p>'+treinoOrdem[i].map((oj,j)=>{
 let c=travada&&oj===q[3]?'ok':travada&&respostas[i]===j?'err':'';
 let marca=travada&&oj===q[3]?' ✅':travada&&respostas[i]===j?' ❌':'';
 return '<button class="'+c+'" '+(travada?'disabled':'')+' onclick="pick('+i+','+j+')">'+'ABCD'[j]+') '+q[2][oj]+marca+'</button>'}).join('')+
-(travada?'<div class="exp">'+(treinoOrdem[i][respostas[i]]===q[3]?'✅ Você acertou! ':'❌ Não foi essa. ')+'💡 '+q[4]+'</div>':'')}).join('')}
+(travada?'<div class="exp">'+(treinoOrdem[i][respostas[i]]===q[3]?'✅ Você acertou! ':'❌ Não foi essa. ')+'💡 '+q[4]+'<br><small>📄 '+PROC(q)+(META[qi].bancas&&META[qi].bancas.length?' • bancas: '+META[qi].bancas.join('/'):'')+'</small></div>':'')}).join('')}
 function pick(i,j){if(treinoDone||treinoLock[i])return;respostas[i]=j;treinoLock[i]=true;renderQ()}
 function checkQ(){if(treinoDone)return;if(respostas.includes(null)){$('r').textContent='Responda todas antes de ver o resultado.';return}
 treinoDone=true;let ac=0;treino.forEach((qi,i)=>{S.total++;if(treinoOrdem[i][respostas[i]]===Q[qi][3]){ac++;S.acertos++}else{if(!S.erros.includes(qi))S.erros.push(qi);S.erroData=S.erroData||{};S.erroData[qi]=new Date().toLocaleDateString('en-CA')}});
 addXP(ac*10);save();renderQ();renderRevisao();
-$('r').textContent='Você acertou '+ac+' de 5'+(ac===5?' 🏆 Perfeito!':ac>=3?' 👍 Bom caminho!':' 💪 Erros guardados na revisão.')}
+$('r').textContent='Você acertou '+ac+' de '+treino.length+(ac===treino.length?' 🏆 Perfeito!':ac>=Math.ceil(treino.length*0.6)?' 👍 Bom caminho!':' 💪 Erros guardados na revisão.')}
 
 function startSim(){sim=pickQuestions(10);simOrdem=sim.map(()=>shuffle([0,1,2,3]));simResp=sim.map(()=>null);simLeft=900;simOn=true;$('simr').innerHTML='<small>🔀 10 questões novas embaralhadas • restam <b>'+restantes()+' questões</b> no banco sem repetir.</small>';
 $('simbtn').textContent='Entregar simulado';$('simbtn').onclick=finishSim;renderSim();hud();
@@ -417,8 +447,8 @@ return '<div class="res-card '+(acertou?'acertou':'errou')+'"><span class="res-s
 '<p><b>'+(i+1)+'. ['+q[0]+']</b> '+q[1]+'</p>'+
 '<p>'+(acertou?'✅':'❌')+' <b>Sua resposta:</b> '+(simResp[i]==null?'não respondeu':q[2][simOrdem[i][simResp[i]]])+'</p>'+
 (acertou?'':'<p>✅ <b>Resposta correta:</b> '+q[2][q[3]]+'</p>')+
-'<p><small>💡 '+q[4]+'</small></p></div>'}).join('');
-$('simr').innerHTML='🏁 Nota: <b>'+ac+' de '+sim.length+'</b> ('+Math.round(100*ac/sim.length)+'%) — ✅ '+ac+' acertos • ❌ '+(sim.length-ac)+' erros<br>'+Object.entries(porMat).map(([m,v])=>m+': '+v[0]+'/'+v[1]).join(' • ')+'<br><small>Banco com '+Q.length+' questões inéditas: ainda restam <b>'+restantes()+' novas</b> sem repetir.</small>';
+'<p><small>💡 '+q[4]+'</small></p><p><small>📄 '+PROC(q)+' • assunto: '+META[qi].assunto+'</small></p></div>'}).join('');
+$('simr').innerHTML='🏁 Nota: <b>'+ac+' de '+sim.length+'</b> ('+Math.round(100*ac/sim.length)+'%) — ✅ '+ac+' acertos • ❌ '+(sim.length-ac)+' erros<br>'+Object.entries(porMat).map(([m,v])=>m+': '+v[0]+'/'+v[1]).join(' • ')+'<br><small>Banco com '+Q.length+' questões (meta '+META_BANCO+'): ainda restam <b>'+restantes()+' novas</b> sem repetir.</small>';
 $('simbtn').textContent='Novo simulado';$('simbtn').onclick=startSim;$('timer').textContent='15:00'}
 
 const ERROS_SC=[['insersão','inserção'],['excessão','exceção'],['decizão','decisão'],['inscricão','inscrição'],['protecão','proteção'],['atencao','atenção'],['divizão','divisão'],['permição','permissão'],['admição','admissão'],['concluzão','conclusão']];
@@ -502,6 +532,6 @@ $('desemp').innerHTML='<p>⭐ <b>'+S.xp+' XP</b> • 🏅 Nível '+(1+Math.floor
 '<div class="bar"><i style="width:'+pct+'%"></i></div><small>'+(pct>=70?'Ritmo de aprovação. Mantenha o simulado semanal.':pct>=40?'Bom caminho: revise os erros e treine 5 por dia.':'Começo de jornada: resumo + 5 questões por dia já muda o jogo.')+'</small>'}
 
 $('red').value=S.red||'';$('red').dispatchEvent(new Event('input'));
-renderConcursos();$('q').innerHTML='<p>Toque em Novas 5 questões para começar o treino.</p>';renderFlash();
+renderConcursos();renderAssuntos();$('q').innerHTML='<p>Toque em Novas 5 questões para começar o treino.</p>';renderFlash();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
