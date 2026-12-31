@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4c1d95">
+<title>Jornada Aprova — Tiago</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--roxo:#2e1065;--violeta:#7c3aed;--azul:#2563eb;--ouro:#f59e0b;--vidro:rgba(255,255,255,.13);--borda:rgba(255,255,255,.28)}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(900px 500px at 85% -5%,rgba(59,130,246,.55),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(168,85,247,.5),transparent 60%),linear-gradient(165deg,#1e0845,#4c1d95 45%,#1e3a8a)}
+.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:22px 16px;background:rgba(24,6,58,.72);backdrop-filter:blur(14px);border-right:1px solid var(--borda);display:flex;flex-direction:column;gap:6px;z-index:20}
+.logo{font-size:24px;font-weight:900;line-height:1.1;margin-bottom:4px}.logo span{background:linear-gradient(90deg,#fbbf24,#f472b6,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+aside small{opacity:.8;margin-bottom:14px}
+aside button,.navbtn{width:100%;text-align:left;padding:12px 14px;border:0;border-radius:14px;background:transparent;color:#ddd6fe;font-weight:700;font-size:15px;cursor:pointer}
+aside button.on,aside button:hover{background:linear-gradient(90deg,rgba(124,58,237,.85),rgba(37,99,235,.85));color:#fff}
+main{max-width:1080px;width:100%;margin:0 auto;padding:20px 22px 110px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:30px;margin:4px 0}h2{margin:4px 0 10px;font-size:22px}h3{margin:14px 0 6px}
+.sub{opacity:.9;margin:0 0 8px}.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:linear-gradient(90deg,#f59e0b,#f97316);color:#111;font-weight:900;border-radius:99px;padding:7px 14px}
+.hero{position:relative;overflow:hidden;border-radius:28px;margin:16px 0;border:1px solid var(--borda);box-shadow:0 24px 60px rgba(0,0,0,.35);min-height:320px;display:flex;align-items:flex-end;background:#312e81}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 22%}
+.hero .veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,8,69,.92) 0%,rgba(30,8,69,.55) 48%,transparent 75%)}
+.hero .txt{position:relative;padding:28px;max-width:560px}.hero h2{font-size:38px;line-height:1.05;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--vidro);border:1px solid var(--borda);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+button{width:100%;padding:14px;border:0;border-radius:14px;background:#fff;color:#312e81;font-weight:800;font-size:16px;margin:6px 0;cursor:pointer;text-align:left}
+button:active{transform:scale(.99)}button.sel{background:#f59e0b;color:#111}button.ok{background:#16a34a;color:#fff}button.err{background:#dc2626;color:#fff}
+button.cta{background:linear-gradient(90deg,#f59e0b,#f97316);color:#111;text-align:center;font-size:17px;width:auto;padding:14px 26px}
+button.cta.full{width:100%}button.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid var(--borda)}
+textarea,input[type=text]{width:100%;border-radius:14px;border:0;padding:13px;font-size:16px;font-family:inherit}textarea{min-height:150px}
+.bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}.bar i{display:block;height:12px;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .4s}
+small{opacity:.9}.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}
+section{display:none}section.on{display:block;animation:surge .35s ease}@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+.exp{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin:6px 0 12px}#materias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}#materias button{width:auto;white-space:nowrap;flex:0 0 auto}.banner{width:100%;height:150px;object-fit:cover;object-position:center 35%;border-radius:16px}.flash{font-size:20px;text-align:center;padding:24px 10px}
+.mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ilha{position:relative;border:0;padding:0;overflow:hidden;border-radius:22px;min-height:190px;color:#fff;text-align:left;box-shadow:0 16px 36px rgba(0,0,0,.3);animation:flutua 5s ease-in-out infinite}
+.ilha:nth-child(2n){animation-delay:1.2s}.ilha:nth-child(3n){animation-delay:2.1s}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ilha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.ilha .veu{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,5,50,.92))}
+.ilha .rot{position:absolute;left:14px;right:14px;bottom:12px}.ilha b{font-size:19px;display:block}.ilha small{opacity:.92}
+nav.movel{display:none}
+:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{display:none}main{padding:16px 14px 104px}.grid{grid-template-columns:1fr 1fr}.mapa{grid-template-columns:1fr 1fr}.hero{min-height:300px}.hero h2{font-size:31px}
+nav.movel{position:fixed;left:0;right:0;bottom:0;background:rgba(24,6,58,.94);backdrop-filter:blur(12px);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--borda)}
+nav.movel button{flex:1;background:none;color:#c4b5fd;border-radius:0;margin:0;padding:11px 2px;font-size:12px;text-align:center}
+nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
+@media(max-width:480px){.mapa{grid-template-columns:1fr}.ilha{min-height:170px}.grid2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ilha{animation:none}section.on{animation:none}}
+</style></head><body><div class="layout">
+<aside>
+<div class="logo">🎯 Jornada<br><span>Aprova</span></div><small>Sua jornada até a posse</small>
+<button data-s="inicio" class="on" onclick="go('inicio')">🏠 Início</button>
+<button data-s="estudar" onclick="go('estudar')">🗺️ Minha Jornada</button>
+<button data-s="professor" onclick="go('professor')">🤖 Professor de IA</button>
+<button data-s="questoes" onclick="go('questoes')">🏟️ Questões</button>
+<button data-s="redacao" onclick="go('redacao')">✍️ Redação</button>
+<button data-s="simulado" onclick="go('simulado')">⏱️ Simulados</button>
+<button data-s="inicio" onclick="go('inicio');document.getElementById('revisaoCard').scrollIntoView({behavior:'smooth'})">🔁 Revisões</button>
+<button data-s="desempenho" onclick="go('desempenho')">📈 Desempenho</button>
+<button data-s="dicionario" onclick="go('dicionario')">📖 Dicionário de TI</button>
+<button data-s="config" onclick="go('config')">⚙️ Configurações</button>
+</aside>
+<main>
+<header class="top"><div><h1>Olá, Tiago 👋</h1><p class="sub">Escolha o concurso e estude só o que cai. <small>Dados conferidos em 31/12/2026 — confira sempre o edital oficial.</small></p></div>
+<div class="pills"><span class="pill" id="xp">⭐ 0 XP</span><span class="pill" id="nivel">🏅 Nível 1</span><span class="pill" id="streak">🔥 0 dias</span><span class="pill" id="acc">🎯 —</span></div></header>
+
+<section id="s-inicio" class="on">
+ <div class="hero"><img src="assets/hero.jpg" alt="Professor em ilha flutuante roxa e azul"><div class="veu"></div>
+ <div class="txt"><h2>Jornada Aprova</h2><p>Um mundo por matéria. Uma missão por dia. Até você passar.</p>
+ <button class="cta" onclick="go('estudar')">▶ Continuar estudando</button></div></div>
+ <h2>🏆 Concursos — toque para selecionar</h2>
+ <div class="grid" id="concursos"></div>
+ <div class="card"><h2 id="titulo"></h2><p id="info"></p><p id="tags"></p>
+ <div class="bar"><i id="prog" style="width:0%"></i></div><small id="progtxt"></small>
+ <p><b>🎯 Missão recomendada:</b> resumo da matéria + 5 questões + 1 cartão de memória.</p>
+ <p><b>🏅 Próxima conquista:</b> 50 XP — complete um treino perfeito.</p></div>
+ <h2>🗺️ Mapa de aprendizagem</h2>
+ <div class="mapa" id="mapa"></div>
+ <p><small>Cada ilha abre a matéria de verdade: aula do professor, cartão, questões e revisão.</small></p>
+ <div class="grid2"><button class="ghost" onclick="go('desempenho')">📈 Desempenho</button><button class="ghost" onclick="go('dicionario')">📖 Dicionário de TI</button><button class="ghost" onclick="go('config')">⚙️ Configurações</button><button class="ghost" onclick="go('professor')">🤖 Professor de IA</button></div>
+ <div class="card" id="revisaoCard"><h2>🔁 Revisão de hoje</h2><div id="revisao"></div></div>
+</section>
+
+
+<section id="s-estudar">
+ <div class="card"><h2>📚 Professor</h2><div id="materias"></div><div id="aula"></div></div>
+ <div class="card"><h2>🃏 Cartão de memória</h2><div class="flash" id="flash"></div>
+ <button class="cta full" onclick="flip()">Virar cartão</button>
+ <button class="ghost" onclick="nextFlash()">Próximo cartão</button></div>
+</section>
+
+<section id="s-questoes">
+ <div class="card"><h2>🏟️ Treino — 5 questões</h2>
+ <small>Questões <b>inéditas/autorais</b> no estilo das bancas — não são questões oficiais. Nunca repetem até acabar o banco.</small>
+ <div id="q"></div><button class="cta full" id="qbtn" onclick="checkQ()">Ver resultado</button>
+ <p id="r"></p><button class="ghost" onclick="newTreino()">🔀 Novas 5 questões</button></div>
+</section>
+
+<section id="s-redacao">
+ <div class="card"><h2>✍️ Castelo da Redação</h2>
+ <p><b>Tema:</b> <span id="tema"></span></p>
+ <p><small>Estrutura que pontua: introdução (tema + sua posição) → argumento 1 com exemplo → argumento 2 → conclusão com proposta. A correção é feita pela IA do TIAgente, com reserva guiada no aparelho e explica o porquê de cada ajuste.</small></p>
+ <textarea id="red" placeholder="Escreva aqui... (salva sozinho)"></textarea>
+ <p><small id="conta">0 palavras</small></p>
+ <button class="cta full" onclick="corrige()">Corrigir e explicar o porquê</button>
+ <div id="cr"></div></div>
+</section>
+
+<section id="s-simulado">
+ <div class="card"><h2>⏱️ Simulado cronometrado</h2>
+ <p><small>10 questões inéditas, 15 minutos, gabarito só no fim. Treino cronometrado no formato de marcar; o simulado completo no formato de cada banca (ANPD certo/errado) entra na próxima fase.</small></p>
+ <p style="font-size:26px;font-weight:800" id="timer">15:00</p>
+ <div id="sim"></div>
+ <button class="cta full" id="simbtn" onclick="startSim()">Começar simulado</button>
+ <p id="simr"></p></div>
+</section>
+
+<section id="s-professor"><div class="card"><h2>🤖 Professor de IA</h2>
+<p>Pergunte qualquer termo do edital. Explico simples, com exemplo, e mostro como a banca cobra.</p>
+<input type="text" id="perg" placeholder="Ex.: o que é API REST? / s ou c em inscrição?">
+<button class="cta full" onclick="perguntar()">Perguntar ao professor</button>
+<div id="resp"></div>
+<div class="grid2">
+<button class="ghost" onclick="perguntarTema('api')">O que é API?</button>
+<button class="ghost" onclick="perguntarTema('lgpd')">LGPD em 1 minuto</button>
+<button class="ghost" onclick="perguntarTema('sc')">S ou C: como decidir?</button>
+<button class="ghost" onclick="perguntarTema('scrum')">Scrum sem enrolação</button>
+</div></div></section>
+
+<section id="s-desempenho"><div class="card"><h2>📈 Meu desempenho</h2><div id="desemp"></div>
+<button class="cta full" onclick="go('questoes')">Treinar agora</button></div></section>
+
+<section id="s-dicionario"><div class="card"><h2>📖 Dicionário de TI</h2><div id="dic"></div></div></section>
+
+<section id="s-config"><div class="card"><h2>⚙️ Configurações</h2>
+<p>Seu progresso fica salvo neste aparelho. Instale como aplicativo pelo menu do navegador (“Adicionar à tela inicial”).</p>
+<button class="ghost" onclick="if(confirm('Apagar progresso, XP e questões vistas?')){localStorage.removeItem('ja_state');location.reload()}">Apagar meu progresso</button>
+<p><small>Questões do banco são inéditas/autorais, no estilo das bancas — não são questões oficiais. Datas e salários: confira o edital oficial.</small></p>
+</div></section>
+</main>
+<nav class="movel">
+<button data-s="inicio" class="on" onclick="go('inicio')">🏠<br>Início</button>
+<button data-s="estudar" onclick="go('estudar')">🗺️<br>Jornada</button>
+<button data-s="professor" onclick="go('professor')">🤖<br>Professor</button>
+<button data-s="questoes" onclick="go('questoes')">🏟️<br>Questões</button>
+<button data-s="redacao" onclick="go('redacao')">✍️<br>Redação</button>
+<button data-s="simulado" onclick="go('simulado')">⏱️<br>Simulado</button>
+</nav></div>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('ja_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ja_'+k,JSON.stringify(v))}catch(e){}}};
+let S=store.get('state',{xp:0,seen:[],erros:[],acertos:0,total:0,concurso:0,dias:[],red:''});
+if(!S||typeof S!=='object'||Array.isArray(S))S={xp:0,seen:[],erros:[],acertos:0,total:0,concurso:0,dias:[],red:''};
+['_xpMat','_xpProf','_xpFlash','erroData'].forEach(k=>{if(!S[k]||typeof S[k]!=='object'||Array.isArray(S[k]))S[k]={}});
+const save=()=>store.set('state',S);
+
+const CONCURSOS=[
+{nome:'ANPD TI',info:'Especialista em Regulação — Cargo 4 TI • R$ 17.726,42 • Inscrição até 25/01/2027 • Prova 18/04/2027 • Lotação Brasília • Banca Cebraspe (certo/errado + discursiva)',mat:['LGPD','TI','Português','Direito','Lógica','Redação'],tema:'Proteção de dados pessoais na era digital'},
+{nome:'SEEDF',info:'Apoio Administrativo + Monitor • 550 vagas imediatas • Isenção 07–08/01/2027 • Inscrição 26/01–08/03/2027 • Prova 06/06/2027 • Banca Quadrix',mat:['Português','Educação','Informática','Direito','Lógica','Redação'],tema:'O papel da escola pública na formação do cidadão'},
+{nome:'DPDF Informática',info:'Analista — Desenvolvimento de Sistemas • R$ 11.514,95 • Inscrição até 07/01/2027 • Prova 21/02/2027 • Banca Instituto Access',mat:['TI','Banco de Dados','Segurança','Português','Direito','Redação'],tema:'Tecnologia a serviço do acesso à Justiça'},
+{nome:'CONFEF Sistemas',info:'Analista de Sistemas • R$ 9.350 + benefícios • Inscrição até 11/01/2027 • Prova 07/03/2027 • Brasília • Banca Quadrix',mat:['TI','Banco de Dados','Segurança','Português','Redação'],tema:'Sistemas de informação e qualidade do serviço público'},
+{nome:'Cofen TIC',info:'Analista de TIC • R$ 18.950,52 • 1 vaga + cadastro reserva • Inscrição até 11/01/2027 • Prova 28/02/2027 • Brasília • Banca Quadrix',mat:['TI','Banco de Dados','Segurança','Português','Redação'],tema:'Tecnologia e segurança no atendimento em saúde'},
+{nome:'Policial DF (previsto)',info:'⚠️ PREVISTO, sem edital aberto: PMDF Soldado e PCDF aguardados. Estude a base comum.',mat:['Português','Direito','Lógica','Informática','Redação'],tema:'Segurança pública e direitos do cidadão'}];
+
+const AULAS={
+'LGPD':{resumo:'Controlador <b>decide</b> por que e como tratar dados. Operador <b>executa</b> em nome do controlador. Titular é a <b>pessoa</b> dona dos dados. Encarregado (DPO) é a ponte com a ANPD e com o titular.',ex:'Exemplo: a loja que decide guardar seu CPF é controladora; a empresa de nuvem que só armazena é operadora.',peg:'Pegadinha: dado sensível = origem racial, religião, saúde, biometria. Nome e e-mail são dados pessoais comuns.'},
+'TI':{resumo:'<b>API</b> = interface de comunicação entre sistemas. <b>REST</b> = estilo de arquitetura de serviços web. <b>JSON</b> = formato de troca de dados. Não confunda os três!<br>HTTP: <b>GET</b> busca, <b>POST</b> cria, <b>PUT</b> substitui/atualiza, <b>DELETE</b> apaga.<br><b>Scrum:</b> Product Owner prioriza o backlog, Scrum Master organiza o processo, time constrói.',ex:'Exemplo do seu app: o celular faz POST para criar um pedido novo no servidor.',peg:'Pegadinha: requisito funcional = o que o sistema faz; não funcional = como faz (rápido, seguro).'},
+'Banco de Dados':{resumo:'<b>Chave primária</b> identifica cada registro sem repetir. <b>Chave estrangeira</b> liga uma tabela à outra. <b>SQL:</b> SELECT busca, INSERT cria, UPDATE altera, DELETE apaga linhas, DROP apaga a tabela inteira.',ex:'Exemplo: CPF como chave primária — duas pessoas não podem ter o mesmo.',peg:'Pegadinha: DELETE apaga linhas; DROP apaga a estrutura toda.'},
+'Segurança':{resumo:'<b>Injeção SQL</b> se evita com consultas parametrizadas (separa dado de comando). <b>Phishing</b> é golpe para roubar senha. Backup protege contra perda e ransomware. Autenticação prova quem você é; autorização diz o que você pode fazer.',ex:'Exemplo: e-mail falso do banco pedindo sua senha = phishing.',peg:'Pegadinha: firewall filtra tráfego de rede; antivírus procura código malicioso. São coisas diferentes.'},
+'Português':{resumo:'<b>S ou C — desde o zero:</b><br>• <b>-ção</b> com Ç: inscrição, proteção, atenção (vem de verbos como inscrever → inscrição).<br>• <b>-são</b> com S: decisão, divisão, revisão (verbos terminados em -dir/-der: decidir → decisão).<br>• <b>-ssão</b>: admissão, permissão (admitir → admissão).<br>• Depois de ditongo, S: coisa, lousa. <b>C</b> antes de E/I soa S: cidade, cedo; <b>Ç</b> só antes de A/O/U: praça, açúcar.',ex:'Treino: "inscrição" com Ç, "decisão" com S, "exceção" com Ç.',peg:'Pegadinha da banca: "excessão" e "insersão" estão erradas — o certo é exceção e inserção.'},
+'Direito':{resumo:'<b>Constituição</b> é a lei maior. Administração pública segue <b>LIMPE</b>: Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência. Servidor só faz o que a lei permite; cidadão pode tudo que a lei não proíbe.',ex:'Exemplo: órgão não pode cobrar taxa sem lei que autorize (legalidade).',peg:'Pegadinha: publicidade é regra; sigilo é exceção prevista em lei.'},
+'Lógica':{resumo:'<b>Porcentagem:</b> 10% de 200 = 20. <b>Regra de três:</b> monte a proporção e cruze. <b>Proposição:</b> frase que é verdadeira ou falsa. Negação de "todos" é "algum não".',ex:'Exemplo: se 5 questões valem 10 pontos, 8 questões valem 16.',peg:'Pegadinha: "nenhum" negado vira "algum".'},
+'Informática':{resumo:'Sistema operacional gerencia o aparelho (Windows, Linux, Android). Navegador acessa sites; correio eletrônico envia e-mail. Arquivo tem nome e extensão (.pdf, .docx). Senha forte + autenticação em dois fatores protege a conta.',ex:'Exemplo: .xlsx é planilha; .pptx é apresentação.',peg:'Pegadinha: copiar (Ctrl+C) mantém o original; recortar (Ctrl+X) move.'},
+'Educação':{resumo:'Monitor acompanha o aluno na rotina escolar; Apoio Administrativo organiza secretaria e documentos. Escola pública deve garantir acesso, permanência e aprendizagem — inclusão é direito, não favor.',ex:'Exemplo: aluno com deficiência tem direito a apoio para participar das atividades.',peg:'Pegadinha: monitor não substitui o professor em sala.'},
+'Redação':{resumo:'<b>Fórmula:</b> Introdução (tema + posição) → Argumento 1 + exemplo → Argumento 2 + exemplo → Conclusão com proposta (quem faz, o quê, como). Use conectivos: além disso, portanto, por outro lado.',ex:'Exemplo de abertura: "A proteção de dados pessoais tornou-se essencial porque..."',peg:'Pegadinha: fugir do tema zera a redação. Responda exatamente o que o comando pede.'}};
+
+const ILHAS=[['Ilha das Palavras','Português','assets/ilha-portugues.jpg','S, C, gramática e interpretação'],['Cidade da Tecnologia','TI','assets/ilha-tecnologia.jpg','API, sistemas e nomenclaturas'],['Floresta da Lógica','Lógica','assets/ilha-logica.jpg','Matemática e raciocínio'],['Castelo da Redação','Redação','assets/ilha-redacao.jpg','Escrever, corrigir e pontuar'],['Mundo das Leis','Direito','assets/ilha-leis.jpg','Constituição e Administração'],['Fortaleza dos Dados','LGPD','assets/ilha-dados.jpg','LGPD e proteção de dados']];
+
+// Banco de questões INÉDITAS/autorais (não oficiais): [matéria, enunciado, opções, correta, explicação]
+const Q=[
+['LGPD','Quem decide por que e como tratar dados pessoais é o:',['Operador','Controlador','Titular','Encarregado'],1,'Controlador decide; operador só executa.'],
+['LGPD','É dado pessoal sensível:',['Nome','E-mail','Origem racial','Endereço'],2,'Sensível: raça, religião, saúde, biometria.'],
+['LGPD','O titular dos dados é:',['A empresa','A ANPD','A pessoa a quem os dados se referem','O servidor'],2,'Titular é a pessoa dona dos dados.'],
+['TI','Numa API REST, criar um novo recurso usa:',['GET','DELETE','POST','HEAD'],2,'POST envia dado novo para criar.'],
+['TI','JSON é:',['Um banco de dados','Um formato de troca de dados','Uma linguagem','Um servidor'],1,'JSON representa dados em texto estruturado.'],
+['TI','Quem prioriza o backlog no Scrum é o:',['Scrum Master','Product Owner','Time','Cliente'],1,'Product Owner ordena o que vale mais.'],
+['TI','Requisito não funcional é:',['Cadastrar usuário','Emitir relatório','Responder em até 2 segundos','Excluir conta'],2,'Não funcional diz COMO o sistema se comporta.'],
+['Banco de Dados','Chave primária serve para:',['Acelerar tudo','Identificar cada registro sem repetir','Fazer backup','Criptografar'],1,'Cada registro tem a sua, única.'],
+['Banco de Dados','Apagar a tabela inteira, com a estrutura, é:',['DELETE','UPDATE','DROP TABLE','SELECT'],2,'DROP remove a tabela; DELETE remove linhas.'],
+['Segurança','Injeção de SQL é evitada principalmente com:',['Senha forte','Consultas parametrizadas','Antivírus','Backup'],1,'Parâmetro separa dado de comando.'],
+['Segurança','Phishing é:',['Um vírus de pen drive','Golpe para roubar dados/senha','Um tipo de backup','Falha de rede'],1,'Mensagem falsa imitando empresa confiável.'],
+['Português','Assinale a grafia correta:',['Insersão','Excessão','Inscrição','Decizão'],2,'Inscrição com Ç; decisão com S.'],
+['Português','"Decisão" escreve-se com S porque:',['Vem de decidir (-dir → -são)','É exceção','Vem do inglês','Tem ditongo'],0,'Verbos em -dir geram substantivo em -são.'],
+['Português','Assinale a palavra com Ç:',['Praça','Prassa','Asúcar','Excessão'],0,'Ç antes de A: praça. Açúcar também com Ç.'],
+['Direito','Não é princípio da Administração (LIMPE):',['Legalidade','Moralidade','Lucro','Eficiência'],2,'LIMPE: Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.'],
+['Direito','O servidor público só pode fazer:',['O que quiser','O que a lei permite','O que o chefe mandar, mesmo ilegal','O que não for proibido'],1,'Legalidade estrita para a Administração.'],
+['Lógica','10% de 350 é:',['3,5','35','350','0,35'],1,'10% = dividir por 10.'],
+['Lógica','A negação de "todos passaram" é:',['Ninguém passou','Algum não passou','Todos reprovaram','Alguém passou'],1,'Negar "todos" = pelo menos um não.'],
+['Informática','Ctrl+X serve para:',['Copiar','Colar','Recortar','Salvar'],2,'X lembra tesoura: recorta e move.'],
+['Informática','Extensão de planilha do Excel:',['.docx','.xlsx','.pptx','.pdf'],1,'XLSX = planilha.'],
+['TI','No Spring Boot, controlador REST é marcado com:',['@Entity','@RestController','@Repository','@Table'],1,'@RestController recebe as requisições HTTP.'],
+['Banco de Dados','Ligar uma tabela a outra é função da:',['Chave primária','Chave estrangeira','View','Trigger'],1,'Estrangeira referencia a primária de outra tabela.'],
+['LGPD','O encarregado (DPO) é:',['Quem vende dados','A ponte entre controlador, titular e ANPD','O dono da empresa','Um fiscal da ANPD'],1,'Ele recebe reclamações e orienta.'],
+['Segurança','Autenticação é:',['Dizer o que pode acessar','Provar quem você é','Fazer backup','Criptografar disco'],1,'Autenticação = identidade; autorização = permissão.'],
+['Português','Assinale a palavra com SS:',['Admissão','Admição','Permição','Divizão'],0,'Admitir → admissão, com SS.'],
+['Lógica','Se 5 questões valem 10 pontos, 8 valem:',['13','16','18','15'],1,'Regra de três: 8×10÷5=16.'],
+['TI','Teste unitário testa:',['O sistema inteiro','Uma parte pequena do código','A rede','O usuário'],1,'Unidade = menor pedaço testável.'],
+['TI','git push serve para:',['Baixar alterações','Enviar alterações ao repositório remoto','Apagar branch','Ver histórico'],1,'Push empurra; pull puxa.'],
+['Direito','Publicidade na Administração significa:',['Propaganda do governo','Transparência dos atos, salvo sigilo legal','Publicar em jornal','Redes sociais'],1,'Regra é transparência.'],
+['Educação','O monitor escolar:',['Substitui o professor','Acompanha o aluno na rotina','Dirige a escola','Corrige provas'],1,'Apoia o aluno; não dá aula no lugar do professor.']];
+
+const FLASH=[['Quem decide o tratamento de dados na LGPD?','O controlador.'],['POST serve para quê?','Criar recurso novo.'],['Inscrição: com S ou Ç?','Com Ç: inscrição.'],['Decisão: com S ou Ç?','Com S: decisão.'],['Quem prioriza no Scrum?','Product Owner.'],['Chave primária pode repetir?','Não, é única.'],['Como evitar injeção SQL?','Consultas parametrizadas.'],['LIMPE significa?','Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.']];
+
+let concurso=S.concurso||0, materia=null, treino=[], respostas=[], treinoDone=false;
+let treinoOrdem=[],simOrdem=[],sim=[],simResp=[],simTimer=null,simLeft=900,simOn=false,flashI=0,flashFlip=false;
+
+function go(s){if(s==='desempenho')renderDesemp();if(s==='questoes'&&!treino.length)newTreino();document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));$('s-'+s).classList.add('on');
+document.querySelectorAll('aside button,nav.movel button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo(0,0)}
+function addXP(n){S.xp+=n;const hoje=new Date().toLocaleDateString('en-CA');if(!S.dias.includes(hoje))S.dias.push(hoje);save();hud()}
+function hud(){$('xp').textContent='⭐ '+S.xp+' XP';const nv=$('nivel');if(nv)nv.textContent='🏅 Nível '+(1+Math.floor(S.xp/100));let seq=0;{const set=new Set(S.dias);let d=new Date();if(!set.has(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);while(set.has(d.toLocaleDateString('en-CA'))){seq++;d.setDate(d.getDate()-1)}}$('streak').textContent='🔥 '+seq+(seq===1?' dia':' dias');
+$('acc').textContent='🎯 '+(S.total?Math.round(100*S.acertos/S.total)+'% acertos':'—');
+const pct=Math.min(100,Math.round(S.xp/5));$('prog').style.width=pct+'%';$('progtxt').textContent=pct+'% da jornada • '+S.seen.length+' questões já vistas (sem repetir)'}
+
+
+(function sanitize(){if(!S||typeof S!=='object'||Array.isArray(S))S={xp:0,seen:[],erros:[],acertos:0,total:0,concurso:0,dias:[],red:''};const num=v=>Number.isFinite(+v)&&+v>=0?Math.floor(+v):0;
+S.xp=num(S.xp);S.acertos=num(S.acertos);S.total=Math.max(num(S.total),S.acertos);
+S.concurso=Number.isInteger(S.concurso)&&S.concurso>=0&&S.concurso<CONCURSOS.length?S.concurso:0;
+const idx=a=>Array.isArray(a)?[...new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<Q.length))]:[];
+S.seen=idx(S.seen);S.erros=idx(S.erros);
+S.dias=Array.isArray(S.dias)?S.dias.filter(d=>typeof d==='string').slice(-365):[];
+S.red=typeof S.red==='string'?S.red.slice(0,20000):'';concurso=S.concurso;save()})();
+function renderConcursos(){$('concursos').innerHTML=CONCURSOS.map((c,i)=>'<button class="'+(i===concurso?'sel':'')+'" onclick="pickC('+i+')">'+c.nome+'</button>').join('');
+const c=CONCURSOS[concurso];$('titulo').textContent=c.nome;$('info').textContent=c.info;
+$('tags').innerHTML=c.mat.map(m=>'<span class="tag">'+m+'</span>').join('');
+$('tema').textContent=c.tema;
+$('mapa').innerHTML=ILHAS.map(([n,m,img,d])=>'<button class="ilha" onclick="abrirMateria(\''+m+'\')"><img src="'+img+'" alt="'+n+'"><span class="veu"></span><span class="rot"><b>'+n+'</b><small>'+d+'</small></span></button>').join('');
+renderMaterias();renderRevisao();hud()}
+function pickC(i){concurso=i;S.concurso=i;save();renderConcursos()}
+function renderMaterias(){const c=CONCURSOS[concurso];
+$('materias').innerHTML=c.mat.map(m=>'<button class="'+(m===materia?'sel':'ghost')+'" onclick="abrirMateria(\''+m+'\')">'+m+'</button>').join('')}
+function abrirMateria(m){materia=m;const a=AULAS[m]||AULAS['TI'];
+const il=ILHAS.find(x=>x[1]===m);$('aula').innerHTML=(il?'<img class="banner" src="'+il[2]+'" alt="'+il[0]+'">':'')+'<h3>'+m+'</h3><p>'+a.resumo+'</p><div class="exp">'+a.ex+'</div><div class="exp">⚠️ '+a.peg+'</div><button class="cta" onclick="go(\'questoes\')">Treinar questões agora</button>';
+renderMaterias();go('estudar');S._xpMat=S._xpMat||{};if(!S._xpMat[m]){S._xpMat[m]=1;addXP(2)}}
+function renderRevisao(){const e=S.erros.slice(-5);
+$('revisao').innerHTML=e.length?e.map(i=>'<p>📌 '+Q[i][1]+'<br><small>Resposta: '+Q[i][2][Q[i][3]]+' — '+Q[i][4]+'</small></p>').join(''):'<p>Nenhum erro guardado ainda. Faça um treino e seus erros viram revisão aqui (1, 3 e 7 dias).</p>'}
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickQuestions(n){const mats=CONCURSOS[concurso].mat;let livres=Q.map((q,i)=>i).filter(i=>!S.seen.includes(i)&&mats.includes(Q[i][0]));
+if(livres.length<n)livres=Q.map((q,i)=>i).filter(i=>!S.seen.includes(i));
+if(livres.length<n){S.seen=[];livres=Q.map((q,i)=>i)}
+const sel=shuffle(livres).slice(0,n);S.seen.push(...sel);save();return sel}
+function newTreino(){treino=pickQuestions(5);treinoOrdem=treino.map(()=>shuffle([0,1,2,3]));respostas=treino.map(()=>null);treinoDone=false;$('r').textContent='';renderQ();hud()}
+function renderQ(){$('q').innerHTML=treino.map((qi,i)=>{const q=Q[qi];
+return '<p><b>'+(i+1)+'. ['+q[0]+']</b> '+q[1]+'</p>'+treinoOrdem[i].map((oj,j)=>{
+let c=treinoDone&&oj===q[3]?'ok':treinoDone&&respostas[i]===j?'err':respostas[i]===j?'sel':'';
+return '<button class="'+c+'" onclick="pick('+i+','+j+')">'+'ABCD'[j]+') '+q[2][oj]+'</button>'}).join('')+
+(treinoDone?'<div class="exp">💡 '+q[4]+'</div>':'')}).join('')}
+function pick(i,j){if(treinoDone)return;respostas[i]=j;renderQ()}
+function checkQ(){if(treinoDone)return;if(respostas.includes(null)){$('r').textContent='Responda todas antes de ver o resultado.';return}
+treinoDone=true;let ac=0;treino.forEach((qi,i)=>{S.total++;if(treinoOrdem[i][respostas[i]]===Q[qi][3]){ac++;S.acertos++}else{if(!S.erros.includes(qi))S.erros.push(qi);S.erroData=S.erroData||{};S.erroData[qi]=new Date().toLocaleDateString('en-CA')}});
+addXP(ac*10);save();renderQ();renderRevisao();
+$('r').textContent='Você acertou '+ac+' de 5'+(ac===5?' 🏆 Perfeito!':ac>=3?' 👍 Bom caminho!':' 💪 Erros guardados na revisão.')}
+
+function startSim(){sim=pickQuestions(10);simOrdem=sim.map(()=>shuffle([0,1,2,3]));simResp=sim.map(()=>null);simLeft=900;simOn=true;$('simr').textContent='';
+$('simbtn').textContent='Entregar simulado';$('simbtn').onclick=finishSim;renderSim();hud();
+clearInterval(simTimer);simTimer=setInterval(()=>{simLeft--;const m=String(Math.floor(simLeft/60)).padStart(2,'0'),s=String(simLeft%60).padStart(2,'0');
+$('timer').textContent=m+':'+s;if(simLeft<=0)finishSim()},1000)}
+function renderSim(){$('sim').innerHTML=sim.map((qi,i)=>{const q=Q[qi];
+return '<p><b>'+(i+1)+'. ['+q[0]+']</b> '+q[1]+'</p>'+simOrdem[i].map((oj,j)=>
+'<button class="'+(simResp[i]===j?'sel':'')+'" onclick="simPick('+i+','+j+')">'+'ABCD'[j]+') '+q[2][oj]+'</button>').join('')}).join('')}
+function simPick(i,j){simResp[i]=j;renderSim()}
+function finishSim(){if(!simOn)return;simOn=false;clearInterval(simTimer);
+let ac=0;const porMat={};sim.forEach((qi,i)=>{S.total++;const m=Q[qi][0];porMat[m]=porMat[m]||[0,0];porMat[m][1]++;
+if(simOrdem[i][simResp[i]]===Q[qi][3]){ac++;S.acertos++;porMat[m][0]++}else{if(!S.erros.includes(qi))S.erros.push(qi);S.erroData=S.erroData||{};S.erroData[qi]=new Date().toLocaleDateString('en-CA')}});
+addXP(ac*15);save();renderRevisao();
+$('sim').innerHTML=sim.map((qi,i)=>{const q=Q[qi];return '<p><b>'+(i+1)+'.</b> '+q[1]+'<br><small>Sua resposta: '+(simResp[i]==null?'—':q[2][simOrdem[i][simResp[i]]])+' • Correta: '+q[2][q[3]]+' — '+q[4]+'</small></p>'}).join('');
+$('simr').innerHTML='🏁 Nota: <b>'+ac+' de 10</b> ('+(ac*10)+'%)<br>'+Object.entries(porMat).map(([m,v])=>m+': '+v[0]+'/'+v[1]).join(' • ');
+$('simbtn').textContent='Novo simulado';$('simbtn').onclick=startSim;$('timer').textContent='15:00'}
+
+const ERROS_SC=[['insersão','inserção'],['excessão','exceção'],['decizão','decisão'],['inscricão','inscrição'],['protecão','proteção'],['atencao','atenção'],['divizão','divisão'],['permição','permissão'],['admição','admissão'],['concluzão','conclusão']];
+const CONECTIVOS=['além disso','portanto','por outro lado','dessa forma','em primeiro lugar','conclui-se','nesse sentido','por exemplo','contudo','assim'];
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function iaTiagente(tipo,texto){const r=await fetch('https://criador.onrender.com/api/jornada/ia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,texto})});const j=await r.json();if(!j.ok)throw new Error(j.error||'sem resposta');return j.answer}
+
+async function corrige(){const _t=$('red').value.trim();if(_t.length>=80){$('cr').innerHTML='<p>🤖 TIAgente corrigindo…</p>';try{const a=await iaTiagente('redacao',_t);$('cr').innerHTML='<div class="exp">'+esc(a).replace(/\n/g,'<br>')+'</div>';return}catch(e){$('cr').innerHTML='<p><small>IA do TIAgente fora do ar agora — correção guiada local:</small></p>'}}const t=$('red').value.trim();const palavras=t?t.split(/\s+/).length:0;
+const paragrafos=t?t.split(/\n\s*\n|\n/).filter(p=>p.trim()).length:0;
+const low=' '+t.toLowerCase()+' ';
+const conect=CONECTIVOS.filter(c=>low.includes(c));
+const erros=ERROS_SC.filter(([e])=>low.includes(e));
+let html='<h3>Correção guiada — o porquê de cada ajuste</h3>';
+html+='<p>'+(palavras>=80?'✅':'⚠️')+' <b>Tamanho:</b> '+palavras+' palavras. '+(palavras>=80?'Bom para treino.':'Escreva pelo menos 80: redação curta demais não desenvolve argumento e perde ponto.')+'</p>';
+html+='<p>'+(paragrafos>=3?'✅':'⚠️')+' <b>Parágrafos:</b> '+paragrafos+'. '+(paragrafos>=3?'Estrutura visível para o corretor.':'Separe em introdução, desenvolvimento e conclusão — o corretor procura essa estrutura.')+'</p>';
+html+='<p>'+(conect.length>=2?'✅':'⚠️')+' <b>Conectivos:</b> '+(conect.join(', ')||'nenhum')+'. '+(conect.length>=2?'Suas ideias estão ligadas.':'Use "além disso", "portanto", "por outro lado" — é assim que a banca enxerga coesão.')+'</p>';
+html+=erros.length?'<p>❌ <b>Ortografia s/c:</b> '+erros.map(([e,c])=>'"'+e+'" → <b>'+c+'</b>').join('; ')+'. Por quê: -ção com Ç (inscrição, exceção); verbos em -dir geram -são com S (decisão).</p>':'<p>✅ <b>Ortografia s/c:</b> nenhum erro comum encontrado.</p>';
+html+='<div class="exp"><b>Como fazer (modelo):</b><br>Introdução: "'+$('tema').textContent+' é um tema central porque afeta a vida de todos."<br>Argumento: "Em primeiro lugar, ... Por exemplo, ..."<br>Conclusão: "Portanto, cabe ao poder público ..., por meio de ..., a fim de ..."</div>';
+$('cr').innerHTML=html;if(palavras>=20&&S._redHash!==t.length+':'+t.slice(0,40)){S._redHash=t.length+':'+t.slice(0,40);addXP(20)}}
+$('red').addEventListener('input',e=>{S.red=e.target.value;save();
+$('conta').textContent=(e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0)+' palavras • salvo no aparelho'});
+
+function renderFlash(){$('flash').textContent=flashFlip?FLASH[flashI][1]:FLASH[flashI][0]}
+function flip(){flashFlip=!flashFlip;renderFlash();if(flashFlip){S._xpFlash=S._xpFlash||{};if(!S._xpFlash[flashI]){S._xpFlash[flashI]=1;addXP(1)}}}
+function nextFlash(){flashI=(flashI+1)%FLASH.length;flashFlip=false;renderFlash()}
+
+
+const DIC=[['API','Application Programming Interface — interface de comunicação entre sistemas.'],['REST','Estilo de arquitetura para organizar serviços web.'],['JSON','Formato de texto para trocar dados.'],['HTTP','Protocolo de comunicação da web: GET busca, POST cria.'],['CRUD','Create, Read, Update, Delete — criar, ler, atualizar, apagar.'],['SQL','Linguagem de consulta a bancos de dados relacionais.'],['JWT','Token assinado para provar identidade.'],['OAuth','Protocolo de autorização delegada (entrar com Google).'],['DNS','Traduz nome de site em endereço IP.'],['Docker','Empacota aplicação em contêiner isolado.'],['LGPD','Lei Geral de Proteção de Dados Pessoais.'],['ETL','Extract, Transform, Load — extrair, transformar, carregar dados.']];
+$('dic').innerHTML=DIC.map(([t,d])=>'<p><b>'+t+'</b> — '+d+'</p>').join('');
+const RESP={api:'<b>API</b> é a ponte entre sistemas. <b>REST</b> é o estilo de organizar essa ponte na web. <b>JSON</b> é o formato da mensagem. Como a banca cobra: mistura os três para confundir — API ≠ REST ≠ JSON.<br>GET busca • POST cria • PUT atualiza • DELETE apaga.',
+lgpd:'<b>Controlador decide</b>, <b>operador executa</b>, <b>titular</b> é a pessoa, <b>encarregado</b> é a ponte. Dado sensível: raça, religião, saúde, biometria. A banca troca os papéis — quem decide é sempre o controlador.',
+sc:'<b>-ção com Ç</b>: inscrição, proteção, exceção.<br><b>-são com S</b>: decisão, divisão (verbos em -dir/-der).<br><b>-ssão</b>: admissão, permissão.<br>Macete: decidiu → decisão (S). Inscreveu → inscrição (Ç).',
+scrum:'<b>Product Owner</b> prioriza o que vale mais. <b>Scrum Master</b> organiza o processo e remove obstáculos. <b>Time</b> constrói. A banca troca Product Owner com Scrum Master.'};
+function perguntarTema(k){$('resp').innerHTML='<div class="exp">'+RESP[k]+'</div>';S._xpProf=S._xpProf||{};if(!S._xpProf[k]){S._xpProf[k]=1;addXP(2)}}
+async function perguntar(){const raw=$('perg').value.trim();if(raw){$('resp').innerHTML='<div class="exp">🤖 Professor do TIAgente pensando…</div>';try{const a=await iaTiagente('professor',raw);$('resp').innerHTML='<div class="exp">'+esc(a).replace(/\n/g,'<br>')+'</div>';addXP(2);return}catch(e){}}const q=raw.toLowerCase();
+let k=q.includes('lgpd')||q.includes('dado')?'lgpd':(q.includes('s ou c')||q.includes('inscri')||q.includes('decis'))?'sc':q.includes('scrum')?'scrum':(q.includes('api')||q.includes('rest')||q.includes('json')||q.includes('post'))?'api':null;
+if(!k){$('resp').innerHTML='<div class="exp">Ainda não sei responder isso aqui dentro — não vou inventar. Pergunte sobre API/REST, LGPD, s ou c, ou Scrum, ou toque numa ilha do mapa. Anotado para a próxima versão do professor.</div>';return}
+perguntarTema(k)}
+function renderDesemp(){const pct=S.total?Math.round(100*S.acertos/S.total):0;
+$('desemp').innerHTML='<p>⭐ <b>'+S.xp+' XP</b> • 🏅 Nível '+(1+Math.floor(S.xp/100))+' • 🔥 '+S.dias.length+' dia(s) de estudo</p>'+
+'<p>🎯 '+S.acertos+' acertos em '+S.total+' questões ('+pct+'%) • '+S.seen.length+' questões vistas sem repetir • '+S.erros.length+' erro(s) na revisão</p>'+
+'<div class="bar"><i style="width:'+pct+'%"></i></div><small>'+(pct>=70?'Ritmo de aprovação. Mantenha o simulado semanal.':pct>=40?'Bom caminho: revise os erros e treine 5 por dia.':'Começo de jornada: resumo + 5 questões por dia já muda o jogo.')+'</small>'}
+
+$('red').value=S.red||'';$('red').dispatchEvent(new Event('input'));
+renderConcursos();$('q').innerHTML='<p>Toque em Novas 5 questões para começar o treino.</p>';renderFlash();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
