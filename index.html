@@ -34,7 +34,7 @@ textarea,input[type=text]{width:100%;border-radius:14px;border:0;padding:13px;fo
 .bar{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}.bar i{display:block;height:12px;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:99px;transition:width .4s}
 small{opacity:.9}.tag{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 10px;margin:2px;font-size:13px}
 section{display:none}section.on{display:block;animation:surge .35s ease}@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
-.exp{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin:6px 0 12px}#materias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}#materias button{width:auto;white-space:nowrap;flex:0 0 auto}.banner{width:100%;height:150px;object-fit:cover;object-position:center 35%;border-radius:16px}.flash{font-size:20px;text-align:center;padding:24px 10px}
+.exp{background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;margin:6px 0 12px}#materias{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:6px}#materias button{width:auto;white-space:normal;flex:1 1 auto}.banner{width:100%;height:150px;object-fit:cover;object-position:center 35%;border-radius:16px}.flash{font-size:20px;text-align:center;padding:24px 10px}
 .mapa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ilha{position:relative;border:0;padding:0;overflow:hidden;border-radius:22px;min-height:190px;color:#fff;text-align:left;box-shadow:0 16px 36px rgba(0,0,0,.3);animation:flutua 5s ease-in-out infinite}
 .ilha:nth-child(2n){animation-delay:1.2s}.ilha:nth-child(3n){animation-delay:2.1s}
@@ -56,6 +56,45 @@ nav.movel button{flex:1 1 0;min-width:0;width:auto;background:none;color:#c4b5fd
 nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
 @media(max-width:480px){main{padding:14px 12px 96px}h1{font-size:25px}h2{font-size:20px}.pills{gap:6px}.pill{padding:6px 10px;font-size:13px}.hero{min-height:260px;border-radius:22px}.hero .txt{padding:20px 16px;max-width:100%}.hero h2{font-size:28px}.hero button.cta{width:100%;padding:14px 10px}.grid{grid-template-columns:1fr 1fr;gap:8px}.grid button{font-size:14px;padding:12px 8px;text-align:center}.mapa{grid-template-columns:1fr;gap:10px}.ilha{min-height:150px}.grid2{grid-template-columns:1fr}.card{padding:14px;border-radius:18px}button{font-size:15px;padding:13px 12px}button.cta{font-size:16px}.flash{font-size:18px}#materias{max-width:100%;scrollbar-width:none}#materias::-webkit-scrollbar{display:none}nav.movel button{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.ilha{animation:none}section.on{animation:none}}
+
+/* === Correção celular 390px: nada foge pra direita (Fiscal 16) === */
+html,body{width:100%;max-width:100vw;overflow-x:hidden}
+body,main,section,.card,.hero,.grid,.grid2,.mapa,.pills,#materias,.flash,.exp,.res-card{max-width:100%}
+main,section,.card,.grid>*,.grid2>*,.mapa>*,header.top>*,.robo-btn>*{min-width:0}
+.card,section{overflow:hidden}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.mapa{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pills{flex-wrap:wrap}
+.pill{white-space:normal;overflow-wrap:anywhere}
+#materias{flex-wrap:wrap;overflow-x:visible}
+#materias button{flex:1 1 auto;white-space:normal;overflow-wrap:anywhere}
+.flash{overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+h1,h2,h3,p,small,.sub,.tag,button,textarea,input{overflow-wrap:anywhere;word-break:break-word}
+button{max-width:100%}
+img{max-width:100%;height:auto}
+.hero img,.ilha img{height:100%}
+@media(max-width:860px){
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .mapa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:480px){
+ main{width:100%;padding:14px 12px 96px}
+ header.top{flex-direction:column;align-items:stretch}
+ header.top>*{width:100%}
+ .pills{width:100%;flex-wrap:wrap}
+ .pill{flex:0 1 auto}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .mapa{grid-template-columns:minmax(0,1fr)}
+ .card{width:100%;padding:14px}
+ #materias{width:100%}
+ #materias button{flex:1 1 30%;padding:12px 6px;font-size:14px;text-align:center}
+ .flash{font-size:18px;padding:20px 4px}
+ .robo-btn{width:100%}
+ button.cta{width:100%;white-space:normal}
+ nav.movel{width:100%;max-width:100%}
+}
 </style></head><body><div class="layout">
 <aside>
 <div class="logo">🎯 Jornada<br><span>Aprova</span></div><small>Sua jornada até a posse</small>
