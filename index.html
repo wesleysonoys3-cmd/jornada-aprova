@@ -6,16 +6,16 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{max-width:100%;overflow-x:clip}img{max-width:100%}button,textarea,input{max-width:100%}button{overflow-wrap:break-word;white-space:normal}p,.exp,small{overflow-wrap:anywhere}
 :root{--roxo:#2e1065;--violeta:#7c3aed;--azul:#2563eb;--ouro:#f59e0b;--vidro:rgba(255,255,255,.13);--borda:rgba(255,255,255,.28)}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;min-height:100vh;background:radial-gradient(900px 500px at 85% -5%,rgba(59,130,246,.55),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(168,85,247,.5),transparent 60%),linear-gradient(165deg,#1e0845,#4c1d95 45%,#1e3a8a)}
-.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;max-width:100%}
 aside{position:sticky;top:0;height:100vh;padding:22px 16px;background:rgba(24,6,58,.72);backdrop-filter:blur(14px);border-right:1px solid var(--borda);display:flex;flex-direction:column;gap:6px;z-index:20}
 .logo{font-size:24px;font-weight:900;line-height:1.1;margin-bottom:4px}.logo span{background:linear-gradient(90deg,#fbbf24,#f472b6,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
 aside small{opacity:.8;margin-bottom:14px}
 aside button,.navbtn{width:100%;text-align:left;padding:12px 14px;border:0;border-radius:14px;background:transparent;color:#ddd6fe;font-weight:700;font-size:15px;cursor:pointer}
 aside button.on,aside button:hover{background:linear-gradient(90deg,rgba(124,58,237,.85),rgba(37,99,235,.85));color:#fff}
-main{max-width:1080px;width:100%;margin:0 auto;padding:20px 22px 110px}
+main{max-width:1080px;width:100%;min-width:0;margin:0 auto;padding:20px 22px 110px}
 header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font-size:30px;margin:4px 0}h2{margin:4px 0 10px;font-size:22px}h3{margin:14px 0 6px}
 .sub{opacity:.9;margin:0 0 8px}.pills{display:flex;gap:8px;flex-wrap:wrap}
@@ -27,7 +27,7 @@ h1{font-size:30px;margin:4px 0}h2{margin:4px 0 10px;font-size:22px}h3{margin:14p
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:var(--vidro);border:1px solid var(--borda);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(10px);box-shadow:0 12px 32px rgba(0,0,0,.22)}
 button{width:100%;padding:14px;border:0;border-radius:14px;background:#fff;color:#312e81;font-weight:800;font-size:16px;margin:6px 0;cursor:pointer;text-align:left}
-button:active{transform:scale(.99)}button.sel{background:#f59e0b;color:#111}button.ok{background:#16a34a;color:#fff}button.err{background:#dc2626;color:#fff}
+button:active{transform:scale(.99)}button.sel{background:#ede9fe;color:#312e81;box-shadow:inset 0 0 0 3px #7c3aed}button.ok{background:#16a34a;color:#fff}button.err{background:#dc2626;color:#fff}button:disabled{opacity:1;cursor:default}
 button.cta{background:linear-gradient(90deg,#f59e0b,#f97316);color:#111;text-align:center;font-size:17px;width:auto;padding:14px 26px}
 button.cta.full{width:100%}button.ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid var(--borda)}
 textarea,input[type=text]{width:100%;border-radius:14px;border:0;padding:13px;font-size:16px;font-family:inherit}textarea{min-height:150px}
@@ -42,13 +42,19 @@ section{display:none}section.on{display:block;animation:surge .35s ease}@keyfram
 .ilha img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .ilha .veu{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(20,5,50,.92))}
 .ilha .rot{position:absolute;left:14px;right:14px;bottom:12px}.ilha b{font-size:19px;display:block}.ilha small{opacity:.92}
-nav.movel{display:none}
+nav.movel{display:none}.voltar-btn{width:auto;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);color:#fff;border:1px solid var(--borda);border-radius:99px;padding:10px 18px;margin:10px 0 6px;font-size:15px}.robo-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(90deg,#f59e0b,#ec4899,#2563eb);color:#fff;border:2px solid rgba(255,255,255,.65);border-radius:20px;padding:14px 16px;margin:14px 0 4px;box-shadow:0 14px 34px rgba(0,0,0,.35)}.robo-btn .robo{font-size:42px;line-height:1;flex:0 0 auto}.robo-btn b{font-size:19px;display:block}.robo-btn small{font-size:14px;opacity:1}
 :focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+.res-card{border-radius:16px;padding:14px 16px;margin:12px 0;border:2px solid}
+.res-card.acertou{background:rgba(22,163,74,.28);border-color:#22c55e}
+.res-card.errou{background:rgba(220,38,38,.28);border-color:#ef4444}
+.res-selo{display:inline-block;font-size:19px;font-weight:900;border-radius:99px;padding:6px 16px;margin-bottom:8px;color:#fff}
+.res-card.acertou .res-selo{background:#16a34a}.res-card.errou .res-selo{background:#dc2626}
+.res-card p{margin:6px 0}
 @media(max-width:860px){.layout{grid-template-columns:1fr}aside{display:none}main{padding:16px 14px 104px}.grid{grid-template-columns:1fr 1fr}.mapa{grid-template-columns:1fr 1fr}.hero{min-height:300px}.hero h2{font-size:31px}
 nav.movel{position:fixed;left:0;right:0;bottom:0;background:rgba(24,6,58,.94);backdrop-filter:blur(12px);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom);border-top:1px solid var(--borda)}
-nav.movel button{flex:1;background:none;color:#c4b5fd;border-radius:0;margin:0;padding:11px 2px;font-size:12px;text-align:center}
+nav.movel button{flex:1 1 0;min-width:0;width:auto;background:none;color:#c4b5fd;border-radius:0;margin:0;padding:9px 1px;font-size:11px;line-height:1.25;text-align:center;overflow:hidden}
 nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
-@media(max-width:480px){.mapa{grid-template-columns:1fr}.ilha{min-height:170px}.grid2{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:14px 12px 96px}h1{font-size:25px}h2{font-size:20px}.pills{gap:6px}.pill{padding:6px 10px;font-size:13px}.hero{min-height:260px;border-radius:22px}.hero .txt{padding:20px 16px;max-width:100%}.hero h2{font-size:28px}.hero button.cta{width:100%;padding:14px 10px}.grid{grid-template-columns:1fr 1fr;gap:8px}.grid button{font-size:14px;padding:12px 8px;text-align:center}.mapa{grid-template-columns:1fr;gap:10px}.ilha{min-height:150px}.grid2{grid-template-columns:1fr}.card{padding:14px;border-radius:18px}button{font-size:15px;padding:13px 12px}button.cta{font-size:16px}.flash{font-size:18px}#materias{max-width:100%;scrollbar-width:none}#materias::-webkit-scrollbar{display:none}nav.movel button{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.ilha{animation:none}section.on{animation:none}}
 </style></head><body><div class="layout">
 <aside>
@@ -67,8 +73,10 @@ nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
 <main>
 <header class="top"><div><h1>Olá, Tiago 👋</h1><p class="sub">Escolha o concurso e estude só o que cai. <small>Dados conferidos em 31/12/2026 — confira sempre o edital oficial.</small></p></div>
 <div class="pills"><span class="pill" id="xp">⭐ 0 XP</span><span class="pill" id="nivel">🏅 Nível 1</span><span class="pill" id="streak">🔥 0 dias</span><span class="pill" id="acc">🎯 —</span></div></header>
+<button class="robo-btn" onclick="go('professor')" aria-label="Abrir o professor robô"><span class="robo">🤖</span><span><b>Professor robô</b><small>Toque aqui para perguntar e aprender</small></span></button>
 
 <section id="s-inicio" class="on">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="hero"><img src="assets/hero.jpg" alt="Professor em ilha flutuante roxa e azul"><div class="veu"></div>
  <div class="txt"><h2>Jornada Aprova</h2><p>Um mundo por matéria. Uma missão por dia. Até você passar.</p>
  <button class="cta" onclick="go('estudar')">▶ Continuar estudando</button></div></div>
@@ -87,6 +95,7 @@ nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
 
 
 <section id="s-estudar">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="card"><h2>📚 Professor</h2><div id="materias"></div><div id="aula"></div></div>
  <div class="card"><h2>🃏 Cartão de memória</h2><div class="flash" id="flash"></div>
  <button class="cta full" onclick="flip()">Virar cartão</button>
@@ -94,32 +103,48 @@ nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
 </section>
 
 <section id="s-questoes">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="card"><h2>🏟️ Treino — 5 questões</h2>
- <small>Questões <b>inéditas/autorais</b> no estilo das bancas — não são questões oficiais. Nunca repetem até acabar o banco.</small>
+ <small>Questões <b>inéditas/autorais</b> no estilo das bancas — não são questões oficiais. Nunca repetem até acabar o banco. <b>Nenhuma alternativa vem marcada:</b> toque na sua resposta e só depois aparece se acertou ou errou.</small>
  <div id="q"></div><button class="cta full" id="qbtn" onclick="checkQ()">Ver resultado</button>
  <p id="r"></p><button class="ghost" onclick="newTreino()">🔀 Novas 5 questões</button></div>
 </section>
 
 <section id="s-redacao">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="card"><h2>✍️ Castelo da Redação</h2>
  <p><b>Tema:</b> <span id="tema"></span></p>
  <p><small>Estrutura que pontua: introdução (tema + sua posição) → argumento 1 com exemplo → argumento 2 → conclusão com proposta. A correção é feita pela IA do TIAgente, com reserva guiada no aparelho e explica o porquê de cada ajuste.</small></p>
- <textarea id="red" placeholder="Escreva aqui... (salva sozinho)"></textarea>
+ <div class="exp" id="red-incentivo">🌱 <b>Nunca fez uma redação? Sem problema.</b> Você não precisa escrever tudo de uma vez. Toque no pontapé inicial e complete só as partes faltando, uma de cada vez.</div>
+ <div class="exp" id="red-parte" aria-live="polite"></div>
+ <div class="exp"><b>🧭 Passo a passo simples</b>
+ <p>1️⃣ <b>Comece:</b> diga o tema e sua opinião.<br>
+ 2️⃣ <b>Explique:</b> dê um motivo e um exemplo da vida real.<br>
+ 3️⃣ <b>Reforce:</b> dê outro motivo, com “além disso”.<br>
+ 4️⃣ <b>Termine:</b> proponha uma solução — quem faz, o quê e como.</p>
+ <p><b>Exemplo de como começar</b> (só o começo, pra você imitar o jeito):<br>
+ <i>“Atualmente, a proteção de dados pessoais é importante porque quase tudo da nossa vida está no celular. Na minha opinião, o cidadão precisa de mais segurança...”</i><br>
+ <small>Viu? Uma frase apresenta o tema, a outra mostra sua posição. Depois é só explicar o porquê.</small></p></div>
+ <button class="cta full" onclick="pontapeRedacao()">🚀 Dar o pontapé inicial — eu completo as lacunas</button>
+ <p><small>O pontapé coloca o esqueleto com <b>______</b> pra você completar com suas palavras. Ele não escreve a redação por você — quem pensa é você, eu só seguro a mão no começo. 💪</small></p>
+ <textarea id="red" placeholder="Toque no pontapé inicial acima ou comece com uma frase só... (salva sozinho)"></textarea>
  <p><small id="conta">0 palavras</small></p>
  <button class="cta full" onclick="corrige()">Corrigir e explicar o porquê</button>
  <div id="cr"></div></div>
 </section>
 
 <section id="s-simulado">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button>
  <div class="card"><h2>⏱️ Simulado cronometrado</h2>
- <p><small>10 questões inéditas, 15 minutos, gabarito só no fim. Treino cronometrado no formato de marcar; o simulado completo no formato de cada banca (ANPD certo/errado) entra na próxima fase.</small></p>
+ <p><small>10 questões inéditas, 15 minutos, gabarito só no fim. <b>Não repete questão até acabar o banco inteiro</b> — cada simulado busca questões novas e embaralha as alternativas. Treino cronometrado no formato de marcar; o simulado completo no formato de cada banca (ANPD certo/errado) entra na próxima fase.</small></p>
  <p style="font-size:26px;font-weight:800" id="timer">15:00</p>
  <div id="sim"></div>
  <button class="cta full" id="simbtn" onclick="startSim()">Começar simulado</button>
  <p id="simr"></p></div>
 </section>
 
-<section id="s-professor"><div class="card"><h2>🤖 Professor de IA</h2>
+<section id="s-professor">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button><div class="card"><h2>🤖 Professor de IA</h2>
 <p>Pergunte qualquer termo do edital. Explico simples, com exemplo, e mostro como a banca cobra.</p>
 <input type="text" id="perg" placeholder="Ex.: o que é API REST? / s ou c em inscrição?">
 <button class="cta full" onclick="perguntar()">Perguntar ao professor</button>
@@ -131,12 +156,15 @@ nav.movel button.on{color:#fff;background:rgba(255,255,255,.14)}}
 <button class="ghost" onclick="perguntarTema('scrum')">Scrum sem enrolação</button>
 </div></div></section>
 
-<section id="s-desempenho"><div class="card"><h2>📈 Meu desempenho</h2><div id="desemp"></div>
+<section id="s-desempenho">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button><div class="card"><h2>📈 Meu desempenho</h2><div id="desemp"></div>
 <button class="cta full" onclick="go('questoes')">Treinar agora</button></div></section>
 
-<section id="s-dicionario"><div class="card"><h2>📖 Dicionário de TI</h2><div id="dic"></div></div></section>
+<section id="s-dicionario">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button><div class="card"><h2>📖 Dicionário de TI</h2><div id="dic"></div></div></section>
 
-<section id="s-config"><div class="card"><h2>⚙️ Configurações</h2>
+<section id="s-config">
+<button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button><div class="card"><h2>⚙️ Configurações</h2>
 <p>Seu progresso fica salvo neste aparelho. Instale como aplicativo pelo menu do navegador (“Adicionar à tela inicial”).</p>
 <button class="ghost" onclick="if(confirm('Apagar progresso, XP e questões vistas?')){localStorage.removeItem('ja_state');location.reload()}">Apagar meu progresso</button>
 <p><small>Questões do banco são inéditas/autorais, no estilo das bancas — não são questões oficiais. Datas e salários: confira o edital oficial.</small></p>
@@ -211,19 +239,80 @@ const Q=[
 ['TI','Teste unitário testa:',['O sistema inteiro','Uma parte pequena do código','A rede','O usuário'],1,'Unidade = menor pedaço testável.'],
 ['TI','git push serve para:',['Baixar alterações','Enviar alterações ao repositório remoto','Apagar branch','Ver histórico'],1,'Push empurra; pull puxa.'],
 ['Direito','Publicidade na Administração significa:',['Propaganda do governo','Transparência dos atos, salvo sigilo legal','Publicar em jornal','Redes sociais'],1,'Regra é transparência.'],
-['Educação','O monitor escolar:',['Substitui o professor','Acompanha o aluno na rotina','Dirige a escola','Corrige provas'],1,'Apoia o aluno; não dá aula no lugar do professor.']];
+['Educação','O monitor escolar:',['Substitui o professor','Acompanha o aluno na rotina','Dirige a escola','Corrige provas'],1,'Apoia o aluno; não dá aula no lugar do professor.'],
+// Banco ampliado (inéditas/autorais, não oficiais) — 60 novas
+['LGPD','A ANPD é:',['Uma empresa de tecnologia','O órgão que fiscaliza a proteção de dados no Brasil','Um banco de dados','Um tipo de senha'],1,'ANPD = Autoridade Nacional de Proteção de Dados.'],
+['LGPD','Consentimento, na LGPD, deve ser:',['Escondido no contrato','Livre, informado e para uma finalidade','Obrigatório sempre','Verbal e sem registro'],1,'A pessoa precisa saber e concordar livremente.'],
+['LGPD','Se uma loja vaza dados dos clientes, ela deve:',['Esconder o vazamento','Comunicar a ANPD e os titulares','Apagar o site','Culpar o cliente'],1,'Incidente de segurança deve ser comunicado.'],
+['LGPD','Qual é um direito do titular?',['Vender dados de outros','Pedir acesso aos próprios dados','Apagar dados de terceiros','Entrar no sistema da empresa'],1,'O titular pode pedir acesso e correção dos seus dados.'],
+['LGPD','Dado anonimizado é aquele que:',['Tem nome e CPF','Não permite identificar a pessoa','Está criptografado com senha fraca','Só existe no papel'],1,'Sem identificação, sai do alcance da LGPD em regra.'],
+['LGPD','A finalidade do tratamento deve ser:',['Qualquer uma, depois se decide','Definida e informada antes','Secreta','Mudada sem avisar'],1,'Coleta com propósito claro desde o início.'],
+['LGPD','Quem executa o tratamento em nome de outro é o:',['Titular','Controlador','Operador','Encarregado'],2,'Operador executa; controlador decide.'],
+['LGPD','Coletar só os dados necessários é o princípio da:',['Necessidade','Publicidade','Moralidade','Eficiência'],0,'Necessidade: mínimo necessário para a finalidade.'],
+['TI','HTTP: buscar uma página usa:',['POST','GET','DELETE','PUT'],1,'GET busca sem alterar.'],
+['TI','Apagar um recurso numa API REST usa:',['GET','POST','DELETE','HEAD'],2,'DELETE remove.'],
+['TI','API é:',['Um programa de desenho','Uma interface de comunicação entre sistemas','Um tipo de cabo','Um banco de dados'],1,'API é a “tomada” que liga sistemas.'],
+['TI','REST é:',['Um formato de dados','Um estilo de arquitetura de serviços web','Uma linguagem','Um servidor'],1,'REST organiza; JSON transporta.'],
+['TI','No Scrum, a reunião diária curta serve para:',['Punir atrasos','Alinhar o time e mostrar impedimentos','Aprovar salário','Trocar o cliente'],1,'Daily: o que fiz, o que farei, o que trava.'],
+['TI','Backlog é:',['A lista priorizada do que construir','Um erro do sistema','O servidor de backup','A tela inicial'],0,'Backlog = fila de tarefas ordenada por valor.'],
+['TI','Versionamento com Git serve para:',['Guardar histórico e trabalhar em equipe','Acelerar a internet','Formatar o PC','Criar senhas'],0,'Git registra cada mudança do código.'],
+['TI','git pull serve para:',['Enviar alterações','Baixar alterações do repositório remoto','Apagar arquivos','Criar usuário'],1,'Pull puxa; push empurra.'],
+['TI','Um bug é:',['Um recurso novo','Um defeito no programa','Um tipo de teste','Uma reunião'],1,'Bug = comportamento errado do sistema.'],
+['TI','Frontend é:',['A parte que o usuário vê e toca','O banco de dados','O servidor escondido','A rede'],0,'Frontend = tela; backend = bastidores.'],
+['Português','Qual é a grafia correta de exceção?',['Excessão','Exceção','Eceção','Exessão'],1,'Exceção com Ç.'],
+['Português','Qual é a grafia correta de inserção?',['Insersão','Inserção','Incerção','Insercão'],1,'Inserção com Ç.'],
+['Português','"Proteção" escreve-se com:',['S','SS','Ç','C sem cedilha'],2,'Proteção com Ç antes do ão.'],
+['Português','Assinale a palavra com SS (permissão):',['Permissão','Permição','Permicão','Permisão'],0,'Permitir → permissão, com SS.'],
+['Português','Qual é a grafia correta de divisão?',['Divizão','Divisão','Divicão','Divissâo'],1,'Dividir → divisão, com S.'],
+['Português','"Atenção" escreve-se com:',['SS','Ç','S','Z'],1,'Atenção com Ç.'],
+['Português','Assinale a palavra escrita corretamente:',['Asúcar','Açúcar','Assúcar','Acúcar'],1,'Açúcar com Ç.'],
+['Português','"Conclusão" escreve-se com:',['Ç','SS','S','Z'],2,'Concluir → conclusão, com S.'],
+['Direito','A lei maior do Brasil é:',['O Código Civil','A Constituição Federal','Um decreto','Uma portaria'],1,'Constituição está no topo.'],
+['Direito','Impessoalidade significa:',['Tratar todos sem favoritismo','Esconder o nome do servidor','Não atender o público','Trabalhar sozinho'],0,'Sem privilégio para conhecidos.'],
+['Direito','Moralidade na Administração exige:',['Lucro máximo','Conduta ética e honesta','Sigilo total','Rapidez a qualquer custo'],1,'Agir certo, não só dentro da lei.'],
+['Direito','Eficiência é:',['Fazer com qualidade gastando bem os recursos','Fazer rápido e mal','Gastar tudo','Não fazer nada'],0,'Bom resultado sem desperdício.'],
+['Direito','O cidadão pode fazer:',['Só o que a lei manda','Tudo que a lei não proíbe','Nada sem autorização','Só o que o servidor deixar'],1,'Para o cidadão, vale a liberdade; para o servidor, a lei.'],
+['Direito','Sigilo na Administração é:',['A regra','Exceção prevista em lei','Sempre proibido','Decisão do chefe'],1,'Publicidade é regra; sigilo, exceção legal.'],
+['Lógica','20% de 150 é:',['20','30','15','45'],1,'20% = um quinto: 150÷5=30.'],
+['Lógica','A negação de "nenhum passou" é:',['Todos passaram','Algum passou','Ninguém passou','Todos reprovaram'],1,'Negar “nenhum” = pelo menos um.'],
+['Lógica','Se um carro anda 60 km em 1 hora, em 3 horas anda:',['120 km','180 km','90 km','240 km'],1,'60×3=180.'],
+['Lógica','O próximo número: 2, 4, 8, 16, ...',['18','24','32','20'],2,'Dobra a cada passo: 32.'],
+['Lógica','Metade de 3/4 é:',['3/8','1/2','3/2','1/4'],0,'3/4 ÷ 2 = 3/8.'],
+['Lógica','Se hoje é quarta, daqui a 10 dias será:',['Sexta','Sábado','Domingo','Segunda'],1,'10 dias = 1 semana + 3: quarta+3=sábado.'],
+['Banco de Dados','SELECT serve para:',['Apagar tabela','Buscar dados','Criar usuário','Alterar senha'],1,'SELECT consulta.'],
+['Banco de Dados','INSERT serve para:',['Buscar','Inserir novo registro','Apagar linhas','Ordenar'],1,'INSERT cria linha nova.'],
+['Banco de Dados','UPDATE serve para:',['Alterar dados existentes','Criar tabela','Buscar','Apagar estrutura'],0,'UPDATE modifica linhas.'],
+['Banco de Dados','DELETE apaga:',['A tabela inteira','Linhas da tabela','O banco todo','O usuário'],1,'DELETE = linhas; DROP = estrutura.'],
+['Banco de Dados','Uma tabela guarda dados em:',['Linhas e colunas','Só imagens','Pastas','E-mails'],0,'Cada linha é um registro.'],
+['Banco de Dados','Backup do banco serve para:',['Deixar mais lento','Recuperar dados se algo der errado','Apagar registros','Trocar a senha'],1,'Cópia de segurança para restaurar.'],
+['Segurança','Senha forte é:',['123456','Data de nascimento','Longa, com letras, números e símbolos','O próprio nome'],2,'Comprimento e mistura protegem.'],
+['Segurança','Autenticação em dois fatores é:',['Duas senhas iguais','Senha + confirmação no celular','Entrar duas vezes','Dois usuários'],1,'Algo que você sabe + algo que você tem.'],
+['Segurança','Ransomware é:',['Um antivírus','Um golpe que sequestra dados e pede resgate','Um backup','Uma rede'],1,'Criptografa seus arquivos e cobra pra devolver.'],
+['Segurança','Firewall serve para:',['Filtrar tráfego de rede','Limpar o teclado','Guardar senhas','Fazer backup'],0,'Controla o que entra e sai da rede.'],
+['Segurança','Autorização é:',['Provar quem você é','Dizer o que você pode acessar','Criar conta','Trocar senha'],1,'Autorização = permissão; autenticação = identidade.'],
+['Segurança','E-mail pedindo sua senha do banco provavelmente é:',['O banco de verdade','Phishing (golpe)','Um teste','Spam inofensivo'],1,'Banco não pede senha por e-mail.'],
+['Informática','Ctrl+C serve para:',['Colar','Copiar','Recortar','Salvar'],1,'C de copy: copia mantendo o original.'],
+['Informática','Ctrl+V serve para:',['Copiar','Colar','Voltar','Salvar'],1,'V cola o que foi copiado.'],
+['Informática','Extensão de documento de texto do Word:',['.xlsx','.docx','.pptx','.mp3'],1,'DOCX = documento.'],
+['Informática','O navegador serve para:',['Acessar sites','Editar planilha','Ouvir música offline','Formatar disco'],0,'Chrome, Safari, Firefox são navegadores.'],
+['Informática','Sistema operacional é:',['Um site','O programa que gerencia o aparelho','Um jogo','Um cabo'],1,'Windows, Linux e Android são sistemas operacionais.'],
+['Educação','Apoio Administrativo na escola cuida de:',['Dar aula de matemática','Secretaria, documentos e organização','Dirigir o ônibus','Cozinhar merenda'],1,'Organiza a parte administrativa.'],
+['Educação','Inclusão na escola significa:',['Separar alunos','Garantir participação de todos, com apoio','Só aceitar os melhores','Fechar a escola'],1,'Todos participam; apoio é direito.'],
+['Educação','O monitor ajuda o aluno:',['Fazendo a prova por ele','Na rotina, entrada, recreio e atividades','Dando nota','Substituindo a família'],1,'Acompanha e apoia na rotina escolar.'],
+['Educação','Escola pública deve garantir:',['Acesso, permanência e aprendizagem','Só vaga para alguns','Apenas merenda','Só esporte'],0,'Entrar, ficar e aprender.'],
+['Educação','Aluno com deficiência tem direito a:',['Ficar em casa','Apoio para participar das atividades','Prova mais fácil sempre','Não ir à escola'],1,'Apoio para participar de verdade.']];
 
 const FLASH=[['Quem decide o tratamento de dados na LGPD?','O controlador.'],['POST serve para quê?','Criar recurso novo.'],['Inscrição: com S ou Ç?','Com Ç: inscrição.'],['Decisão: com S ou Ç?','Com S: decisão.'],['Quem prioriza no Scrum?','Product Owner.'],['Chave primária pode repetir?','Não, é única.'],['Como evitar injeção SQL?','Consultas parametrizadas.'],['LIMPE significa?','Legalidade, Impessoalidade, Moralidade, Publicidade, Eficiência.']];
 
-let concurso=S.concurso||0, materia=null, treino=[], respostas=[], treinoDone=false;
+let concurso=S.concurso||0, materia=null, treino=[], respostas=[], treinoDone=false, treinoLock=[];
 let treinoOrdem=[],simOrdem=[],sim=[],simResp=[],simTimer=null,simLeft=900,simOn=false,flashI=0,flashFlip=false;
 
-function go(s){if(s==='desempenho')renderDesemp();if(s==='questoes'&&!treino.length)newTreino();document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));$('s-'+s).classList.add('on');
+let telaAtual='inicio',historico=[];function voltar(){const ant=historico.pop()||'inicio';go(ant,true)}function go(s,semHistorico){if(!semHistorico&&s!==telaAtual)historico.push(telaAtual);telaAtual=s;if(s==='desempenho')renderDesemp();if(s==='questoes'&&!treino.length)newTreino();document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));$('s-'+s).classList.add('on');
 document.querySelectorAll('aside button,nav.movel button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));window.scrollTo(0,0)}
 function addXP(n){S.xp+=n;const hoje=new Date().toLocaleDateString('en-CA');if(!S.dias.includes(hoje))S.dias.push(hoje);save();hud()}
 function hud(){$('xp').textContent='⭐ '+S.xp+' XP';const nv=$('nivel');if(nv)nv.textContent='🏅 Nível '+(1+Math.floor(S.xp/100));let seq=0;{const set=new Set(S.dias);let d=new Date();if(!set.has(d.toLocaleDateString('en-CA')))d.setDate(d.getDate()-1);while(set.has(d.toLocaleDateString('en-CA'))){seq++;d.setDate(d.getDate()-1)}}$('streak').textContent='🔥 '+seq+(seq===1?' dia':' dias');
 $('acc').textContent='🎯 '+(S.total?Math.round(100*S.acertos/S.total)+'% acertos':'—');
-const pct=Math.min(100,Math.round(S.xp/5));$('prog').style.width=pct+'%';$('progtxt').textContent=pct+'% da jornada • '+S.seen.length+' questões já vistas (sem repetir)'}
+const pct=Math.min(100,Math.round(S.xp/5));$('prog').style.width=pct+'%';$('progtxt').textContent=pct+'% da jornada • '+new Set(S.seen).size+' de '+Q.length+' questões já vistas (sem repetir até acabar o banco)'}
 
 
 (function sanitize(){if(!S||typeof S!=='object'||Array.isArray(S))S={xp:0,seen:[],erros:[],acertos:0,total:0,concurso:0,dias:[],red:''};const num=v=>Number.isFinite(+v)&&+v>=0?Math.floor(+v):0;
@@ -249,23 +338,30 @@ function renderRevisao(){const e=S.erros.slice(-5);
 $('revisao').innerHTML=e.length?e.map(i=>'<p>📌 '+Q[i][1]+'<br><small>Resposta: '+Q[i][2][Q[i][3]]+' — '+Q[i][4]+'</small></p>').join(''):'<p>Nenhum erro guardado ainda. Faça um treino e seus erros viram revisão aqui (1, 3 e 7 dias).</p>'}
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function pickQuestions(n){const mats=CONCURSOS[concurso].mat;let livres=Q.map((q,i)=>i).filter(i=>!S.seen.includes(i)&&mats.includes(Q[i][0]));
-if(livres.length<n)livres=Q.map((q,i)=>i).filter(i=>!S.seen.includes(i));
-if(livres.length<n){S.seen=[];livres=Q.map((q,i)=>i)}
-const sel=shuffle(livres).slice(0,n);S.seen.push(...sel);save();return sel}
-function newTreino(){treino=pickQuestions(5);treinoOrdem=treino.map(()=>shuffle([0,1,2,3]));respostas=treino.map(()=>null);treinoDone=false;$('r').textContent='';renderQ();hud()}
-function renderQ(){$('q').innerHTML=treino.map((qi,i)=>{const q=Q[qi];
+function pickQuestions(n){const mats=CONCURSOS[concurso].mat;const vistas=new Set(S.seen);
+let livres=shuffle(Q.map((q,i)=>i).filter(i=>!vistas.has(i)&&mats.includes(Q[i][0])));
+if(livres.length<n){const resto=shuffle(Q.map((q,i)=>i).filter(i=>!vistas.has(i)&&!livres.includes(i)));livres=livres.concat(resto)}
+let sel=livres.slice(0,n);
+if(sel.length<n){/* banco esgotado: só agora repete, começando novo ciclo sem duplicar dentro desta rodada */
+const faltam=shuffle(Q.map((q,i)=>i).filter(i=>!sel.includes(i))).slice(0,n-sel.length);
+sel=sel.concat(faltam);S.seen=[...sel]}
+else S.seen.push(...sel);
+S.seen=[...new Set(S.seen)];save();return shuffle(sel)}
+function restantes(){return Q.length-new Set(S.seen).size}
+function newTreino(){treino=pickQuestions(5);treinoOrdem=treino.map(()=>shuffle([0,1,2,3]));respostas=treino.map(()=>null);treinoLock=treino.map(()=>false);treinoDone=false;$('r').textContent='';renderQ();hud()}
+function renderQ(){$('q').innerHTML=treino.map((qi,i)=>{const q=Q[qi];const travada=treinoLock[i];
 return '<p><b>'+(i+1)+'. ['+q[0]+']</b> '+q[1]+'</p>'+treinoOrdem[i].map((oj,j)=>{
-let c=treinoDone&&oj===q[3]?'ok':treinoDone&&respostas[i]===j?'err':respostas[i]===j?'sel':'';
-return '<button class="'+c+'" onclick="pick('+i+','+j+')">'+'ABCD'[j]+') '+q[2][oj]+'</button>'}).join('')+
-(treinoDone?'<div class="exp">💡 '+q[4]+'</div>':'')}).join('')}
-function pick(i,j){if(treinoDone)return;respostas[i]=j;renderQ()}
+let c=travada&&oj===q[3]?'ok':travada&&respostas[i]===j?'err':'';
+let marca=travada&&oj===q[3]?' ✅':travada&&respostas[i]===j?' ❌':'';
+return '<button class="'+c+'" '+(travada?'disabled':'')+' onclick="pick('+i+','+j+')">'+'ABCD'[j]+') '+q[2][oj]+marca+'</button>'}).join('')+
+(travada?'<div class="exp">'+(treinoOrdem[i][respostas[i]]===q[3]?'✅ Você acertou! ':'❌ Não foi essa. ')+'💡 '+q[4]+'</div>':'')}).join('')}
+function pick(i,j){if(treinoDone||treinoLock[i])return;respostas[i]=j;treinoLock[i]=true;renderQ()}
 function checkQ(){if(treinoDone)return;if(respostas.includes(null)){$('r').textContent='Responda todas antes de ver o resultado.';return}
 treinoDone=true;let ac=0;treino.forEach((qi,i)=>{S.total++;if(treinoOrdem[i][respostas[i]]===Q[qi][3]){ac++;S.acertos++}else{if(!S.erros.includes(qi))S.erros.push(qi);S.erroData=S.erroData||{};S.erroData[qi]=new Date().toLocaleDateString('en-CA')}});
 addXP(ac*10);save();renderQ();renderRevisao();
 $('r').textContent='Você acertou '+ac+' de 5'+(ac===5?' 🏆 Perfeito!':ac>=3?' 👍 Bom caminho!':' 💪 Erros guardados na revisão.')}
 
-function startSim(){sim=pickQuestions(10);simOrdem=sim.map(()=>shuffle([0,1,2,3]));simResp=sim.map(()=>null);simLeft=900;simOn=true;$('simr').textContent='';
+function startSim(){sim=pickQuestions(10);simOrdem=sim.map(()=>shuffle([0,1,2,3]));simResp=sim.map(()=>null);simLeft=900;simOn=true;$('simr').innerHTML='<small>🔀 10 questões novas embaralhadas • restam <b>'+restantes()+' questões</b> no banco sem repetir.</small>';
 $('simbtn').textContent='Entregar simulado';$('simbtn').onclick=finishSim;renderSim();hud();
 clearInterval(simTimer);simTimer=setInterval(()=>{simLeft--;const m=String(Math.floor(simLeft/60)).padStart(2,'0'),s=String(simLeft%60).padStart(2,'0');
 $('timer').textContent=m+':'+s;if(simLeft<=0)finishSim()},1000)}
@@ -277,8 +373,13 @@ function finishSim(){if(!simOn)return;simOn=false;clearInterval(simTimer);
 let ac=0;const porMat={};sim.forEach((qi,i)=>{S.total++;const m=Q[qi][0];porMat[m]=porMat[m]||[0,0];porMat[m][1]++;
 if(simOrdem[i][simResp[i]]===Q[qi][3]){ac++;S.acertos++;porMat[m][0]++}else{if(!S.erros.includes(qi))S.erros.push(qi);S.erroData=S.erroData||{};S.erroData[qi]=new Date().toLocaleDateString('en-CA')}});
 addXP(ac*15);save();renderRevisao();
-$('sim').innerHTML=sim.map((qi,i)=>{const q=Q[qi];return '<p><b>'+(i+1)+'.</b> '+q[1]+'<br><small>Sua resposta: '+(simResp[i]==null?'—':q[2][simOrdem[i][simResp[i]]])+' • Correta: '+q[2][q[3]]+' — '+q[4]+'</small></p>'}).join('');
-$('simr').innerHTML='🏁 Nota: <b>'+ac+' de 10</b> ('+(ac*10)+'%)<br>'+Object.entries(porMat).map(([m,v])=>m+': '+v[0]+'/'+v[1]).join(' • ');
+$('sim').innerHTML=sim.map((qi,i)=>{const q=Q[qi];const acertou=simResp[i]!=null&&simOrdem[i][simResp[i]]===q[3];
+return '<div class="res-card '+(acertou?'acertou':'errou')+'"><span class="res-selo">'+(acertou?'✅ ACERTOU':'❌ ERROU')+'</span>'+
+'<p><b>'+(i+1)+'. ['+q[0]+']</b> '+q[1]+'</p>'+
+'<p>'+(acertou?'✅':'❌')+' <b>Sua resposta:</b> '+(simResp[i]==null?'não respondeu':q[2][simOrdem[i][simResp[i]]])+'</p>'+
+(acertou?'':'<p>✅ <b>Resposta correta:</b> '+q[2][q[3]]+'</p>')+
+'<p><small>💡 '+q[4]+'</small></p></div>'}).join('');
+$('simr').innerHTML='🏁 Nota: <b>'+ac+' de '+sim.length+'</b> ('+Math.round(100*ac/sim.length)+'%) — ✅ '+ac+' acertos • ❌ '+(sim.length-ac)+' erros<br>'+Object.entries(porMat).map(([m,v])=>m+': '+v[0]+'/'+v[1]).join(' • ')+'<br><small>Banco com '+Q.length+' questões inéditas: ainda restam <b>'+restantes()+' novas</b> sem repetir.</small>';
 $('simbtn').textContent='Novo simulado';$('simbtn').onclick=startSim;$('timer').textContent='15:00'}
 
 const ERROS_SC=[['insersão','inserção'],['excessão','exceção'],['decizão','decisão'],['inscricão','inscrição'],['protecão','proteção'],['atencao','atenção'],['divizão','divisão'],['permição','permissão'],['admição','admissão'],['concluzão','conclusão']];
@@ -287,7 +388,45 @@ const CONECTIVOS=['além disso','portanto','por outro lado','dessa forma','em pr
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function iaTiagente(tipo,texto){const r=await fetch('https://criador.onrender.com/api/jornada/ia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,texto})});const j=await r.json();if(!j.ok)throw new Error(j.error||'sem resposta');return j.answer}
 
-async function corrige(){const _t=$('red').value.trim();if(_t.length>=80){$('cr').innerHTML='<p>🤖 TIAgente corrigindo…</p>';try{const a=await iaTiagente('redacao',_t);$('cr').innerHTML='<div class="exp">'+esc(a).replace(/\n/g,'<br>')+'</div>';return}catch(e){$('cr').innerHTML='<p><small>IA do TIAgente fora do ar agora — correção guiada local:</small></p>'}}const t=$('red').value.trim();const palavras=t?t.split(/\s+/).length:0;
+const PARTES_RED=[
+{nome:'Introdução',como:'Apresente o tema em 1 frase e diga sua opinião em outra. Ex.: “Atualmente, ... é importante porque ... Na minha opinião, ...” Não explique tudo aqui — só abra a porta.'},
+{nome:'Desenvolvimento 1',como:'Dê o 1º motivo da sua opinião e prove com um exemplo da vida real. Comece com “Em primeiro lugar, ...” e depois “Por exemplo, ...”'},
+{nome:'Desenvolvimento 2',como:'Dê um 2º motivo, diferente do primeiro. Comece com “Além disso, ...” e feche mostrando o que isso prova: “Isso mostra que ...”'},
+{nome:'Conclusão',como:'Feche com uma solução: quem faz, o quê, como e pra quê. Ex.: “Portanto, o governo deve ..., por meio de ..., a fim de ...”'}];
+function atualizarParteRedacao(){const el=$('red-parte');if(!el)return;const t=$('red').value;
+const pars=t.split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+let atual=0;
+if(t.trim()){const lacPar=pars.findIndex(p=>/______/.test(p));
+if(lacPar>=0)atual=Math.min(lacPar,3);
+else atual=Math.min(pars.length-1,3)}
+const prontas=PARTES_RED.map((_,i)=>{const p=pars[i]||'';return p&&!/______/.test(p)&&p.split(/\s+/).length>=8});
+const todasProntas=prontas.every(Boolean);
+const chips=PARTES_RED.map((p,i)=>{const marca=todasProntas||prontas[i]&&i!==atual?'✅':i===atual?'👉':'⏳';
+const estilo=i===atual&&!todasProntas?'background:#f59e0b;color:#111;font-weight:900':'background:rgba(255,255,255,.16)';
+return '<span class="tag" style="'+estilo+'">'+marca+' '+(i+1)+'. '+p.nome+'</span>'}).join(' ');
+let dica;
+if(todasProntas)dica='🏆 <b>Você passou pelas 4 partes!</b> Releia uma vez, confira se respondeu ao tema e toque em <b>Corrigir e explicar o porquê</b>.';
+else{dica='👉 <b>Você está na parte '+(atual+1)+' de 4: '+PARTES_RED[atual].nome+'.</b><br><b>Como fazer certo:</b> '+PARTES_RED[atual].como;
+const pAtual=pars[atual]||'';
+if(prontas[atual]&&atual<3)dica+='<br>✅ Essa parte já está de pé. Aperte <b>Enter duas vezes</b> pra abrir o próximo parágrafo: <b>'+PARTES_RED[atual+1].nome+'</b>.';
+else if(!t.trim())dica+='<br>🌱 Não sabe começar? Toque no <b>pontapé inicial</b> aqui embaixo.'}
+el.innerHTML='<b>📍 Onde você está na redação</b><p>'+chips+'</p><p>'+dica+'</p>'}
+function incentivoRedacao(){atualizarParteRedacao();const t=$('red').value.trim();const p=t?t.split(/\s+/).length:0;const lac=(t.match(/______/g)||[]).length;const el=$('red-incentivo');if(!el)return;
+el.innerHTML=!t?'🌱 <b>Caixa vazia? Sem problema.</b> Você não precisa escrever tudo de uma vez. Toque no pontapé inicial e complete só as partes faltando, uma de cada vez.'
+:lac?'✏️ <b>Boa, você já começou!</b> Faltam <b>'+lac+' lacuna(s)</b> (______). Complete uma de cada vez, com suas palavras — não precisa ficar perfeito.'
+:p<20?'🌱 <b>Já saiu do zero!</b> Continue com uma frase de cada vez: explique o porquê da sua opinião e dê um exemplo.'
+:p<80?'💪 <b>Está andando!</b> Já são '+p+' palavras. Acrescente outro motivo com “além disso” e feche com uma proposta.'
+:'🏆 <b>Redação de verdade!</b> '+p+' palavras. Toque em “Corrigir” e veja o porquê de cada ajuste.'}
+function pontapeRedacao(){const ta=$('red');const atual=ta.value.trim();
+if(atual&&!/______/.test(atual)&&!confirm('Você já escreveu um texto. Trocar pelo esqueleto com lacunas? Seu texto atual será substituído.')){ta.focus();return}
+const tema=($('tema').textContent||'este tema').trim();const temaMin=tema.charAt(0).toLowerCase()+tema.slice(1);
+ta.value='Atualmente, '+temaMin+' é um tema importante porque ______. Na minha opinião, ______.\n\nEm primeiro lugar, ______. Por exemplo, ______.\n\nAlém disso, ______. Isso mostra que ______.\n\nPortanto, para melhorar essa situação, ______ deve ______, por meio de ______, a fim de ______.' ;
+ta.dispatchEvent(new Event('input'));ta.focus();const i=ta.value.indexOf('______');if(i>=0)ta.setSelectionRange(i,i+6);
+$('cr').innerHTML='<div class="exp">🚀 <b>Pontapé dado!</b> Complete a primeira lacuna (já deixei ela selecionada): por que esse tema é importante? Escreva do seu jeito, sem medo de errar.</div>';
+ta.scrollIntoView({behavior:'smooth',block:'center'})}
+async function corrige(){const _t=$('red').value.trim();if(!_t){incentivoRedacao();$('cr').innerHTML='<div class="exp">🌱 <b>Calma, primeiro a gente começa.</b> A caixa está vazia — toque em <b>🚀 Dar o pontapé inicial</b> aqui em cima e complete as lacunas. Uma frase de cada vez, você consegue. 💪</div>';$('red-incentivo').scrollIntoView({behavior:'smooth',block:'center'});return}
+if(/______/.test(_t)){$('cr').innerHTML='<div class="exp">✏️ <b>Quase lá!</b> Ainda tem lacuna (______) pra completar. Complete todas com suas palavras e depois toque em corrigir.</div>';const i=$('red').value.indexOf('______');$('red').focus();if(i>=0)$('red').setSelectionRange(i,i+6);return}
+if(_t.length>=80){$('cr').innerHTML='<p>🤖 TIAgente corrigindo…</p>';try{const a=await iaTiagente('redacao',_t);$('cr').innerHTML='<div class="exp">'+esc(a).replace(/\n/g,'<br>')+'</div>';return}catch(e){$('cr').innerHTML='<p><small>IA do TIAgente fora do ar agora — correção guiada local:</small></p>'}}const t=$('red').value.trim();const palavras=t?t.split(/\s+/).length:0;
 const paragrafos=t?t.split(/\n\s*\n|\n/).filter(p=>p.trim()).length:0;
 const low=' '+t.toLowerCase()+' ';
 const conect=CONECTIVOS.filter(c=>low.includes(c));
@@ -300,7 +439,7 @@ html+=erros.length?'<p>❌ <b>Ortografia s/c:</b> '+erros.map(([e,c])=>'"'+e+'" 
 html+='<div class="exp"><b>Como fazer (modelo):</b><br>Introdução: "'+$('tema').textContent+' é um tema central porque afeta a vida de todos."<br>Argumento: "Em primeiro lugar, ... Por exemplo, ..."<br>Conclusão: "Portanto, cabe ao poder público ..., por meio de ..., a fim de ..."</div>';
 $('cr').innerHTML=html;if(palavras>=20&&S._redHash!==t.length+':'+t.slice(0,40)){S._redHash=t.length+':'+t.slice(0,40);addXP(20)}}
 $('red').addEventListener('input',e=>{S.red=e.target.value;save();
-$('conta').textContent=(e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0)+' palavras • salvo no aparelho'});
+$('conta').textContent=(e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0)+' palavras • salvo no aparelho';incentivoRedacao()});
 
 function renderFlash(){$('flash').textContent=flashFlip?FLASH[flashI][1]:FLASH[flashI][0]}
 function flip(){flashFlip=!flashFlip;renderFlash();if(flashFlip){S._xpFlash=S._xpFlash||{};if(!S._xpFlash[flashI]){S._xpFlash[flashI]=1;addXP(1)}}}
