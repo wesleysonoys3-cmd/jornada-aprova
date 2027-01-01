@@ -190,7 +190,7 @@ img{max-width:100%;height:auto}
 <section id="s-professor">
 <button class="voltar-btn" onclick="voltar()" aria-label="Voltar">← Voltar</button><div class="card"><h2>🤖 Professor de IA</h2>
 <p>Pergunte qualquer termo do edital. Explico simples, com exemplo, e mostro como a banca cobra.</p>
-<input type="text" id="perg" placeholder="Ex.: o que é API REST? / s ou c em inscrição?">
+<input type="text" id="perg" placeholder="Ex.: o que é API REST? / s ou c em inscrição?" onkeydown="if(event.key==='Enter')perguntar()">
 <button class="cta full" onclick="perguntar()">Perguntar ao professor</button>
 <div id="resp"></div>
 <div class="grid2">
@@ -455,7 +455,7 @@ const ERROS_SC=[['insersão','inserção'],['excessão','exceção'],['decizão'
 const CONECTIVOS=['além disso','portanto','por outro lado','dessa forma','em primeiro lugar','conclui-se','nesse sentido','por exemplo','contudo','assim'];
 
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function iaTiagente(tipo,texto){const r=await fetch('https://criador.onrender.com/api/jornada/ia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,texto})});const j=await r.json();if(!j.ok)throw new Error(j.error||'sem resposta');return j.answer}
+async function iaTiagente(tipo,texto){const ctl=('AbortController' in window)?new AbortController():null;const timer=ctl?setTimeout(()=>ctl.abort(),25000):null;try{const r=await fetch('https://criador.onrender.com/api/jornada/ia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo,texto}),signal:ctl?ctl.signal:undefined});const j=await r.json().catch(()=>null);if(!r.ok||!j||!j.ok)throw new Error((j&&j.error)||('HTTP '+r.status));return j.answer}finally{if(timer)clearTimeout(timer)}}
 
 const PARTES_RED=[
 {nome:'Introdução',como:'Apresente o tema em 1 frase e diga sua opinião em outra. Ex.: “Atualmente, ... é importante porque ... Na minha opinião, ...” Não explique tudo aqui — só abra a porta.'},
@@ -521,11 +521,16 @@ const RESP={api:'<b>API</b> é a ponte entre sistemas. <b>REST</b> é o estilo d
 lgpd:'<b>Controlador decide</b>, <b>operador executa</b>, <b>titular</b> é a pessoa, <b>encarregado</b> é a ponte. Dado sensível: raça, religião, saúde, biometria. A banca troca os papéis — quem decide é sempre o controlador.',
 sc:'<b>-ção com Ç</b>: inscrição, proteção, exceção.<br><b>-são com S</b>: decisão, divisão (verbos em -dir/-der).<br><b>-ssão</b>: admissão, permissão.<br>Macete: decidiu → decisão (S). Inscreveu → inscrição (Ç).',
 scrum:'<b>Product Owner</b> prioriza o que vale mais. <b>Scrum Master</b> organiza o processo e remove obstáculos. <b>Time</b> constrói. A banca troca Product Owner com Scrum Master.'};
-function perguntarTema(k){$('resp').innerHTML='<div class="exp">'+RESP[k]+'</div>';S._xpProf=S._xpProf||{};if(!S._xpProf[k]){S._xpProf[k]=1;addXP(2)}}
-async function perguntar(){const raw=$('perg').value.trim();if(raw){$('resp').innerHTML='<div class="exp">🤖 Professor do TIAgente pensando…</div>';try{const a=await iaTiagente('professor',raw);$('resp').innerHTML='<div class="exp">'+esc(a).replace(/\n/g,'<br>')+'</div>';addXP(2);return}catch(e){}}const q=raw.toLowerCase();
+function mostrarResp(html){$('resp').innerHTML=html;try{$('resp').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
+function perguntarTema(k){mostrarResp('<div class="exp">'+RESP[k]+'</div>');S._xpProf=S._xpProf||{};if(!S._xpProf[k]){S._xpProf[k]=1;addXP(2)}}
+async function perguntar(){const raw=$('perg').value.trim();
+if(!raw){mostrarResp('<div class="exp">✍️ <b>Escreva sua pergunta na caixa acima</b> e toque em <b>Perguntar ao professor</b> — ou toque num tema aqui embaixo: API, LGPD, S ou C, Scrum.</div>');$('perg').focus();return}
+mostrarResp('<div class="exp">🤖 Professor do TIAgente pensando…</div>');
+try{const a=await iaTiagente('professor',raw);mostrarResp('<div class="exp">'+esc(a).replace(/\n/g,'<br>')+'</div>');addXP(2);return}catch(e){}
+const q=raw.toLowerCase();
 let k=q.includes('lgpd')||q.includes('dado')?'lgpd':(q.includes('s ou c')||q.includes('inscri')||q.includes('decis'))?'sc':q.includes('scrum')?'scrum':(q.includes('api')||q.includes('rest')||q.includes('json')||q.includes('post'))?'api':null;
-if(!k){$('resp').innerHTML='<div class="exp">Ainda não sei responder isso aqui dentro — não vou inventar. Pergunte sobre API/REST, LGPD, s ou c, ou Scrum, ou toque numa ilha do mapa. Anotado para a próxima versão do professor.</div>';return}
-perguntarTema(k)}
+if(!k){mostrarResp('<div class="exp">⚠️ <b>O TIAgente não respondeu agora</b> — não vou inventar a resposta. Tente de novo em instantes, ou toque num tema aqui embaixo: API, LGPD, S ou C, Scrum.</div>');return}
+mostrarResp('<div class="exp"><small>⚠️ TIAgente fora do ar agora — resposta guardada no aparelho:</small><br>'+RESP[k]+'</div>')}
 function renderDesemp(){const pct=S.total?Math.round(100*S.acertos/S.total):0;
 $('desemp').innerHTML='<p>⭐ <b>'+S.xp+' XP</b> • 🏅 Nível '+(1+Math.floor(S.xp/100))+' • 🔥 '+S.dias.length+' dia(s) de estudo</p>'+
 '<p>🎯 '+S.acertos+' acertos em '+S.total+' questões ('+pct+'%) • '+S.seen.length+' questões vistas sem repetir • '+S.erros.length+' erro(s) na revisão</p>'+
